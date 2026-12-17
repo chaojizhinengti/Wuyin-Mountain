@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#101e21"><meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="雾隐山"><meta name="apple-mobile-web-app-title" content="雾隐山">
+<meta name="description" content="在雾隐山与月泠同行，骑马过桥，乘舟听瀑，循着两枚燕印的来历送镖上山。">
+<title>雾隐山</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%23112730%22%2F%3E%3Cpath%20d%3D%22M4%2045%2023%2023%2029%2031%2041%2013%2060%2044%2043%2027%2047%2038%2040%2034%2028%2050%2022%2035Z%22%20fill%3D%22%23f0d297%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2216%22%20r%3D%226%22%20fill%3D%22%23df643e%22%2F%3E%3Cpath%20d%3D%22M6%2052q14-9%2025-4t26-2Q48%2057%2033%2053T6%2052Z%22%20fill%3D%22%23a1c4b9%22%2F%3E%3C%2Fsvg%3E">
+<style>*{box-sizing:border-box}
+:root{--gold:#eed4a3;--warm:#ffecd0;--ink:#07151a;--script:KaiTi,STKaiti,FangSong,"Songti SC",serif;--sans:"Microsoft Yahei","PingFang SC",sans-serif;--u:min(1vw,1.77vh);--factor:1}
+html,body{margin:0;background:#101d22;overflow:hidden;color:#fcf6eb;width:100%;height:100%;touch-action:none;user-select:none;overscroll-behavior:none;font-family:var(--sans)}
+h1,h2,h3,p,figure{margin:0;font-weight:400}
+a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer;outline-offset:4px;border:none;background:none;padding:0}
+[hidden]{display:none!important}
+#screen,#ui,#wait,#issue,#screen>canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#screen{cursor:grab}#screen:active{cursor:grabbing}#ui{pointer-events:none;z-index:3}#ui button,#ui a{pointer-events:auto}
+#issue{z-index:40;background:#0b1821;padding:25vh 12vw}#issue p{font:14px/1.68 var(--sans);padding:2em 0;max-height:43vh;overflow:auto;white-space:pre-wrap}#issue button{display:inline-block;border:1px solid #dcbf8472;padding:12px 25px;color:var(--gold);margin-right:1em}
+#wait{z-index:20;isolation:isolate;background:radial-gradient(ellipse at 62% 54%,#9d9884 0,#55696c 28%,#233d47 60%,#0e1b20 87%);transition:opacity .65s ease;font-family:var(--script);text-align:center;pointer-events:none;display:grid;place-items:center}
+body:not(.loading) #wait{opacity:0}
+#wait .hills{position:absolute;inset:0;z-index:-1;background:linear-gradient(#09202d00,#07191fd9 85%);clip-path:polygon(0 47%,3% 43%,4.7% 39%,7.5% 44%,10.7% 42%,16% 56%,20% 58%,22% 53%,26% 61%,29% 63%,35% 74%,44% 70%,46% 73%,49% 66%,51% 65%,58% 71%,64% 61%,65% 56%,68% 54%,75% 64%,77% 66%,78% 64%,80% 66%,81% 60%,87% 47%,90% 60%,92% 51%,96% 50%,100% 30%,100% 100%,0 100%)}
+#wait .sun{position:absolute;z-index:-2;width:9vmin;aspect-ratio:1;border-radius:50%;left:65%;top:31%;background:#f7e4c3;box-shadow:0 0 10px 1px #ffdda861,0 0 50px 25px #ffb77754,0 0 116px 70px #ffca7926}
+#wait header{position:absolute;top:8vh;font-size:clamp(13px,1.24vw,21px);color:#ffe2ae;letter-spacing:.19em}
+#wait header i{font:10px serif}
+#wait main{transform:translateY(-2vh);text-shadow:0 3px 30px #11262afa,0 1px 7px #132126aa}
+#wait main p{font-size:clamp(12px,1vw,20px);letter-spacing:.43em;color:#fff0d4}
+#wait main b{font-weight:400;letter-spacing:.42em;font-size:clamp(12px,1.2vw,24px)}
+#wait h1{font-size:clamp(50px,7.75vw,143px);line-height:1.25;letter-spacing:.15em;margin:1.4vh -.15em 2vh 0;position:relative}
+#wait h1 span{position:absolute;right:-.87em;top:8%;background:#8d3125;border:2px solid #e99d76;padding:.15em .14em;text-align:center;font-size:.18em;letter-spacing:0;line-height:1.1;width:1.5em}
+#wait footer{position:absolute;inset:auto 5vw 8% 5vw;display:flex;align-items:center;gap:2vw;font-family:var(--sans);font-size:clamp(11px,1.04vw,18px);letter-spacing:.22em;color:#fbe7c2}
+#wait footer div{flex:1;height:1px;background:#eee7bf38}
+#wait footer i{display:block;height:1px;transform:scaleX(var(--p,.012));transform-origin:left;background:#f7e4b5;box-shadow:0 0 8px #eac67c;transition:transform .46s ease}
+#wait footer small{font:italic 1.4em Georgia;color:#ffebc9;letter-spacing:.08em}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#issue{overflow:auto;touch-action:pan-y;padding:clamp(34px,22vh,208px) 9vw 26px}
+#issue button{font-size:clamp(12px,1.5vw,16px);margin:6px 12px 4px 0;padding:12px clamp(14px,1.8vw,24px)}
+#issue #lighter{color:#172220;background:#e5c58f}
+#issue button:hover,#issue button:focus-visible{border-color:var(--gold)}
+@media(max-height:460px){#issue{padding-top:10vh}#issue p{padding:1.2em 0}}
+:root{--inL:env(safe-area-inset-left,0px);--inR:env(safe-area-inset-right,0px);--inT:env(safe-area-inset-top,0px);--inB:env(safe-area-inset-bottom,0px)}
+.fordWide{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;flex:none;gap:6px;min-width:76px;height:46px;padding:0 10px;background:none;border:0;cursor:pointer;touch-action:manipulation;pointer-events:auto;white-space:nowrap;color:#ffebbf;font:14px/1 KaiTi,STKaiti,"Songti SC",serif;letter-spacing:.06em;text-shadow:0 1px 3px #061922;outline-offset:1px;border-radius:24px;-webkit-tap-highlight-color:transparent}
+.fordWide:before,.fordTwin #miniPause:before{content:"";position:absolute;inset:5px 0;z-index:-1;border:1px solid #e6cf987c;border-radius:24px;background:linear-gradient(160deg,#1a302fe0,#08141cbf);box-shadow:0 2px 6px #0410174f,inset 0 0 0 2px #152729bb}
+.fordWide svg,.fordTwin #miniPause svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.fordWide:not(.wideActive) .frameIn,.fordWide.wideActive .frameOut{display:none}
+.fordWide:active:before,.fordTwin #miniPause:active:before{background:#5f4a2aeb;border-color:#fae4b7}
+.fordWide:focus-visible,.fordTwin #miniPause:focus-visible{outline:2px solid #ffdf99}
+@media(hover:hover){.fordWide:hover:before,.fordTwin #miniPause:hover:before{border-color:#f4d293;background:#293634e8}}
+#wideNotice{position:fixed;left:50%;transform:translateX(-50%);top:max(20%,calc(var(--inT) + 66px));box-sizing:border-box;width:max-content;max-width:min(84vw,480px);margin:0;padding:.78em 1.33em;border:1px solid #d2b9828c;border-radius:7px;background:#0b1b21f7;box-shadow:0 4px 30px #06171f48;font:14px/1.72 "Microsoft Yahei","PingFang SC",sans-serif;color:#fff0ce;text-align:left;pointer-events:none;z-index:98}
+#wideNotice[hidden]{display:none}
+#ui{--f:clamp(13px,min(1.038vw,1.82vh),23px);font-size:var(--f);--line:rgba(230,213,171,.34)}
+#ui kbd{display:inline-block;font:normal .91em Georgia,var(--sans);padding:.10em .36em .16em;min-width:1.4em;text-align:center;line-height:1.1;border:1px solid #f9e6bc73;border-radius:.19em;color:#ffedca;background:#0818235c;letter-spacing:0}
+#live{position:absolute;inset:0;text-shadow:0 1px 4px #061118,0 0 11px #071620e6}
+#live:before{position:absolute;inset:0;content:'';background:linear-gradient(180deg,#091d2670,transparent 18%,transparent 78%,#04131c7a),radial-gradient(ellipse 39% 33% at 0 0,#06181fff,transparent),radial-gradient(ellipse 36% 19% at 100% 100%,#06161b99,transparent),radial-gradient(ellipse 38% 19% at 0 100%,#06151cc7,transparent)}
+#brief{position:absolute;left:3.35%;top:5.75%;width:min(34vw,32em)}
+#chapter{display:flex;gap:1.1em;align-items:center}
+.sigil{font:1.25em/1.07 var(--script);padding:.22em .17em;border:1px solid #edb486;box-shadow:inset 0 0 0 2px #8e3024,0 0 0 1px #7d2417;background:linear-gradient(130deg,#bb4731,#7a271e);text-align:center;color:#ffe2bc;transform:rotate(-4deg)}
+#brief small{display:block;letter-spacing:.22em;font-size:.71em;color:#f5dbaf}
+#chapter h2{margin-top:.18em;font:1.88em/1.05 var(--script);letter-spacing:.132em}
+.task{margin-top:1.82em;display:flex;gap:.99em;align-items:flex-start}
+.task i,#focusPoint{margin:.35em .2em;position:relative;display:inline-block;width:.66em;height:.66em;background:#fbc675;box-shadow:0 0 12px 2px #e994498a;transform:rotate(45deg)}
+.task i:before,#focusPoint:before{content:'';position:absolute;inset:-.24em;border:1px solid #f5d49a}
+.task strong{letter-spacing:.1em;font:1.16em var(--script);color:#fff3d6}
+#brief #subtask{font-size:.82em;letter-spacing:.09em;color:#e6edf0;margin-top:.46em}
+#heading,#alert{position:absolute;top:4.5%;left:50%;width:min(31vw,30em);transform:translateX(-50%);text-align:center}
+#scale{height:2.24em;position:relative;overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 24% 76%,transparent)}
+#scale:after{content:'';position:absolute;left:0;right:0;bottom:23%;height:1px;background:linear-gradient(to right,transparent,#fcf3d597,transparent)}
+#scale span{position:absolute;top:.15em;display:block;font:1em var(--script);text-align:center;width:2em;margin-left:-1em;color:#fffbe8}
+#scale span:after,#scale i{content:'';width:1px;background:#fce5aeab;display:block;height:.48em}
+#scale span:after{margin:.17em auto 0}
+#scale i{position:absolute;bottom:23%;height:.23em}
+#heading:before{position:absolute;left:calc(50% - .24em);top:-.57em;width:0;height:0;border:.24em solid transparent;border-top:.41em solid var(--warm);content:''}
+#focusPoint{position:absolute;top:1.28em;margin:0;width:.58em;height:.58em}
+#distance{display:block;margin-top:.13em;font:normal .82em Georgia,var(--sans);color:#ffefc9;letter-spacing:.06em}
+#alert h2{font:1.63em var(--script);letter-spacing:.26em;padding:.23em 0 .29em}
+#alert small{font-size:.77em;letter-spacing:.2em;color:#faddad}
+#enemyBar,.vitalbar{position:relative;background:#0b131bc7;box-shadow:0 1px 2px #02080b;border-block:1px solid #fddea67d;overflow:hidden}
+#enemyBar{height:.47em;transform:skew(-28deg)}
+#enemyBar i,.vitalbar i,.vitalbar b,.enemyLabel em{position:absolute;inset:0;display:block;height:100%;transform-origin:left;transition:transform .15s}
+#enemyBar i{background:linear-gradient(90deg,#9f2924,#ed6743 79%,#ffc484)}
+#mapCorner{position:absolute;right:3.22%;top:4.6%;width:8.5em;text-align:center;color:#fff8e5}
+#openMap{position:relative;display:block;width:100%;border-radius:50%;border:1px solid #efdab18c;box-shadow:0 0 0 3px #08172375,0 0 13px #07151958}
+#openMap:after{position:absolute;inset:4px;border-radius:50%;border:1px solid #ffe6af47;content:''}
+#openMap canvas{display:block;border-radius:50%;width:100%;height:auto}
+#openMap span{position:absolute;top:-.59em;left:50%;transform:translateX(-50%);font:1em var(--script);text-shadow:0 0 6px #000,0 0 4px #000}
+#mapCorner small{display:block;margin-top:.68em;font:1.01em var(--script);letter-spacing:.09em}
+#mapCorner kbd{font-size:.72em}
+#names,#hits{position:absolute;inset:0;overflow:hidden}
+.enemyLabel,.damage,.beacon{position:absolute;left:0;top:0;text-align:center;white-space:nowrap;will-change:transform}
+.enemyLabel{font:1.03em var(--script);color:#fff2dc}
+.enemyLabel b{display:block;position:relative;margin-top:.34em;width:4.67em;height:.22em;background:#080f14a4;box-shadow:0 0 2px #071323bd}
+.enemyLabel em{background:#ff8c68}
+.enemyLabel.locked:after{content:'⌖';display:block;font:2em/1em Georgia;color:#fff0b1}
+.beacon{font:1.04em var(--script);letter-spacing:.11em;color:#fff4d9}
+.beacon i{display:block;width:.66em;height:.66em;margin:.62em auto 0;transform:rotate(45deg);border:1px solid var(--gold);box-shadow:0 0 9px #f3ad40,inset 0 0 5px #df9b35}
+.damage{font:italic 1.57em Georgia;color:#fdf7e8;text-shadow:-1px 0 #090d13,1px 2px #3b201c,0 -1px #221720;contain:layout style}
+.damage.crit{font-size:2.07em;color:#ffdc83}.damage.spell{color:#90ffff}
+#arrive{position:absolute;top:19%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:1em}
+#arrive span{font:2.93em/1.04 var(--script);letter-spacing:.24em;margin-right:-.24em;white-space:nowrap}
+#arrive i{display:block;height:1px;width:5.4em;background:linear-gradient(90deg,transparent,#f2cc86)}
+#arrive i:last-child{transform:rotate(180deg)}
+#hint,#interact,#speak{position:absolute;left:50%;transform:translateX(-50%);text-align:center;letter-spacing:.1em}
+#hint{top:28.2%;font:1.39em var(--script);color:#ffda93}
+#count{position:absolute;top:34%;left:4%;color:#fff0cd;line-height:1;font:italic 1.46em var(--script)}
+#count b{font:italic 2.2em Georgia;color:#ffdc8e}#count{text-shadow:1px 2px #241a19,-1px 0 #241a19;white-space:nowrap}
+#interact{display:flex;align-items:center;gap:.94em;bottom:21.25%;font:1.24em var(--script);padding:.49em 2.24em;background:linear-gradient(90deg,transparent,#061821c7 18%,#081923c7 82%,transparent);text-shadow:0 0 6px #0d1824;white-space:nowrap}
+#interact b{font-size:.48em;color:var(--gold)}#interact kbd{font-size:.78em}
+#speak{bottom:11.9%;font:1.34em/1.48 var(--script);min-width:24%;max-width:45%;letter-spacing:.06em}
+#speak b{display:block;color:#ffdb92;font-size:.86em;font-weight:normal;letter-spacing:.25em}
+#speak span{display:block;line-height:1.43}
+#status{position:absolute;left:2.85%;bottom:6%;display:flex;align-items:center;gap:1em}
+#insignia{width:4.1em}#insignia svg{width:100%;display:block;filter:drop-shadow(0 0 6px #0411176e)}
+.vitals{width:14.14em}
+.vitals .name{display:flex;align-items:baseline;justify-content:space-between}
+.name strong{font:1.38em/1 var(--script)}
+#health{font:.88em Georgia;letter-spacing:.06em;color:#f2e7d2}
+.vitalbar{height:.56em;transform:skew(-27deg);margin:.48em 0 .53em}
+.vitalbar b{z-index:0;background:#f3c4a9;transition:transform .53s}
+.vitalbar i{z-index:1;background:linear-gradient(to right,#ae4130,#e76343 42%,#f7855a 94%,#ffcc8a)}
+#gauges{display:flex;gap:1.53em;font:1.02em var(--script);color:#f8dca8}
+#gauges div{display:flex;gap:.31em;align-items:center}
+#gauges i,#gauges b{display:block;background:#1921259f;width:1.2em;height:.5em;transform:skewX(-26deg);border:1px solid #f9e4b98f}
+#gauges i.on{background:#ffe0a2;border-color:#ffeecc}
+#gauges i:after{content:"";position:absolute;inset:-.42em -.39em;pointer-events:none;opacity:0;background:radial-gradient(ellipse,#ffd18199,#ffc17100 71%);transition:opacity .11s}
+#gauges i.on:after{opacity:1}
+#gauges b{width:.68em;height:.68em;transform:rotate(45deg) scale(.85)}
+#gauges b.on{background:#8aede4;box-shadow:0 0 6px #6ee5f87c;border-color:#c6ffff}
+#abilities{position:absolute;right:3.42%;bottom:6%;display:flex;gap:.71em}
+#abilities button{display:flex;flex-direction:column;align-items:center;position:relative;font:1em var(--script);width:3.44em;gap:.735em;text-shadow:0 0 5px #000;white-space:nowrap}
+#abilities svg{height:68%;width:68%;stroke:#f4d59a;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rune{position:relative;display:grid;place-items:center;border:1px solid #f2d398bb;width:3.07em;height:3.07em;border-radius:50%;background:radial-gradient(ellipse at 56% 26%,#465051c7,#07151bd9);box-shadow:0 0 0 2px #111b20aa,inset 0 0 0 2px #1e2929,inset 0 0 0 3px #c4b18a57}
+#abilities em{position:absolute;top:3.3em;display:block;border-radius:2px;background:#0c171cc9;border:1px solid #ecd8b363;padding:.08em .27em;min-width:1.63em;line-height:1;font:normal .743em Georgia,var(--script)}
+.rune strong{font:1.15em Georgia;position:absolute;color:#ffe5b6}
+#abilities button[data-code="KeyE"] svg{stroke:#b8ffff}
+#abilities button[data-code="KeyQ"] svg{stroke:#edc9ff}
+/* Keep the same raster materials when the last seal turns on. A cached
+   opacity layer replaces the two first-use filtered shadows in combat. */
+#abilities .rune:before{position:absolute;content:"";inset:-.88em;pointer-events:none;opacity:0;background:radial-gradient(closest-side,transparent 31%,#ffde9a23 49%,#ffcb745b 58%,#fff2bded 62%,#ffcb7487 65%,#ffbe673d 75%,transparent);transition:opacity .13s}
+#abilities button[data-code="KeyE"] .rune:before,#abilities button[data-code="KeyQ"] .rune:before{will-change:opacity}
+#abilities button.active .rune{border-color:#ffe8a5}
+#abilities button.active .rune:before{opacity:1}
+#abilities button.active:active .rune,#abilities button:active .rune{transform:scale(.9)}
+#abilities button.cool svg{opacity:.28}
+#abilities span{font-size:.95em;letter-spacing:.09em}
+#shortcuts{position:absolute;bottom:2.14%;left:50%;transform:translateX(-50%);display:flex;gap:1.63em;align-items:center;font-size:.746em;letter-spacing:.08em;white-space:nowrap;color:#f3ecdafa}
+#shortcuts button{text-shadow:0 0 6px #000}
+#meter{position:fixed;bottom:17%;left:3.46%;font:12px/1.63 Consolas,var(--sans);letter-spacing:.016em;color:#fae6ba;white-space:pre-wrap;background:#08191ada;padding:.6em 1em;border-left:2px solid #d4b789}
+#miniPause,#pad{display:none}
+
+#overlay,#photo{position:absolute;inset:0;color:#f5e9d4;pointer-events:auto}
+#overlay{display:grid;place-items:center;background:linear-gradient(115deg,#04121bf7 0%,#102029ee 55%,#1f2827c4),linear-gradient(180deg,transparent,#071416c9);background-color:#081721d4;backdrop-filter:blur(14px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+#paper{width:min(88vw,76em);margin:4vh auto;position:relative;align-self:center}
+#paper header{display:flex;align-items:center;justify-content:space-between;padding-bottom:1.3em;border-bottom:1px solid var(--line);margin:0 0 1.85em}
+#paper small{color:#e9ce9e;letter-spacing:.25em;font-size:.84em}
+#paper h2{font:2.83em/1.18 var(--script);margin-top:.15em;letter-spacing:.24em}
+#paper h3{font:1.87em/1.32 var(--script);letter-spacing:.12em}
+#paper p,#account{font-size:1em;line-height:1.89;letter-spacing:.055em;color:#d5e0dc;max-width:39em}
+#paper button:enabled:hover,#photo button:hover{color:#ffdf98}
+#paper button:disabled{opacity:.45;cursor:default}
+#system,#atlas{display:grid;align-items:center;gap:6vw}
+#atlas{grid-template-columns:min(59vh,45%) 1fr}
+#system{grid-template-columns:30% 1fr}
+.menuStack{display:grid;gap:.02em}
+.menuStack button{font:1.35em/1.14 var(--script);letter-spacing:.1em;border-bottom:1px solid #f9d2a41f;padding:.69em .42em;text-align:left;display:block}
+.menuStack button:first-child,.menuRow button:first-child,#shutter{background:linear-gradient(90deg,#e9d0a7,#efdbb2);color:#12232b;border-color:transparent}
+#paper .menuStack button:first-child:hover,#paper .menuRow button:first-child:hover,#photo #shutter:hover{color:#000;background:#fff2cf}
+.guide h3{color:#f4d19a}
+.guide p{margin-top:.85em}
+.guideKeys{display:grid;grid-template-columns:1fr 1fr;gap:1.33em 2.4em;margin:2.1em 0 1.75em;font-size:.93em}
+#account{border-top:1px solid var(--line);margin-top:1.4em;padding-top:1.2em;font-size:.85em;color:#ddc997}
+#worldMap{isolation:isolate;position:relative;aspect-ratio:1;border:1px solid #dfc28e83;box-shadow:0 0 0 4px #0c2023,0 0 0 5px #dcc79837,0 7px 36px #0002}
+#worldMap canvas,#pins{position:absolute;inset:0;height:100%;width:100%}
+#worldMap>span{position:absolute;right:5%;top:5%;font:1em var(--script);color:#ffe7ab}
+#pins button{position:absolute;display:grid;justify-items:center;transform:translate(-50%,-.62em);color:white;font:1.1em var(--script);white-space:nowrap;text-shadow:0 0 3px black,0 0 5px #000}
+#pins button:before{content:'';display:block;width:.79em;height:.79em;transform:rotate(45deg);border:2px solid #fff4c2;box-shadow:0 0 0 2px #20383c,inset 0 0 0 2px #263235;background:#8c3324;margin-bottom:.44em}
+#pins button.open:before{background:#8ad7cf}#pins button.chosen:before{background:#ffdc85;box-shadow:0 0 16px 4px #ffe0a491,inset 0 0 0 2px #614827}
+.journal h3{margin:.33em 0 .22em}
+#routes{display:grid;grid-template-columns:1fr 1fr;gap:.34em .82em;margin:1em 0}
+#routes button{text-align:left;font:1.19em var(--script);display:flex;justify-content:space-between;align-items:center;padding:.41em .24em;border-bottom:1px solid #dac19e32}
+#routes button span{font:normal .72em Georgia,var(--sans);letter-spacing:0;color:#dbceb1}
+#routes button.chosen{color:#ffe0a2;border-color:#e6c782}
+.menuRow{display:flex;gap:.7em;align-items:center;margin-bottom:1.63em}
+.menuRow button,#relicShelf button,#photo button{border:1px solid var(--line);padding:.61em 1.13em;font:1.21em var(--script)}
+#relicShelf{display:flex;gap:.32em;flex-wrap:wrap;margin-top:.6em}
+#relicShelf button{padding:.43em .48em;font-size:.93em;letter-spacing:.04em}
+#photo{pointer-events:none;background:linear-gradient(to top,#08192393,transparent 17%,transparent 86%,#07171d80)}
+#photo .topPhoto,#photo .photoActions{position:absolute;left:4%;right:4%;font:1.17em var(--script);display:flex;align-items:center;gap:.9em}
+.topPhoto{top:4%;justify-content:space-between;letter-spacing:.21em}
+.photoActions{bottom:4%;justify-content:center}
+#photo button{pointer-events:auto;background:#0a1827a8;min-width:2.61em;padding:.46em .64em;font-size:1em}
+#photo #shutter{background:#e9d4af;color:#131c1e}
+#touchHelp{display:none}
+@media(max-width:1050px),(max-height:606px){
+ #ui{font-size:clamp(10px,min(1.55vw,2.2vh),13px)}
+ #brief{top:5%;left:3%}.task{margin-top:1.21em}
+ #mapCorner{width:7.7em}
+ #abilities{gap:.43em;right:3.15%;bottom:6.6%}
+ #status{bottom:7%;font-size:.921em}
+ #arrive{top:21%;font-size:.83em}
+ #speak{bottom:14%;max-width:43%}
+ #shortcuts{font-size:.89em;gap:1.13em}
+ #paper{width:90vw}
+ #paper header{margin-bottom:1.3em;padding-bottom:.67em}#paper h2{font-size:2.34em}
+ .guideKeys{gap:.9em;font-size:.93em;margin:1.34em 0}
+ #worldMap{max-width:64vh}
+ .menuStack button{font-size:1.28em;padding:.46em .24em}
+}
+@media(pointer:coarse),(max-width:670px){
+ #openMap{margin-left:auto;width:min(7.3em,14vw)}#mapCorner small,#shortcuts,#abilities em,.guideKeys,.task i{display:none}
+ #miniPause{display:block;position:fixed;right:max(11.8em,17vw);top:6%;font-size:1.23em;text-shadow:0 0 5px #000;width:2.6em;height:2.6em;pointer-events:auto}
+ #pad{display:block;position:absolute;pointer-events:auto;bottom:11.4%;left:6.7%;width:clamp(78px,22vh,142px);border-radius:50%;aspect-ratio:1;border:1px solid #e6d6bb80;background:#0b1e283d;box-shadow:inset 0 0 23px #03080e44}
+ #pad i{position:absolute;inset:30%;border-radius:50%;background:#fff0c885;box-shadow:inset 0 0 0 1px #fff6d7}
+ #abilities{display:grid;grid-template-columns:repeat(3,1fr);gap:.52em 1em;font-size:clamp(11px,2.62vh,16px)}
+ #abilities button{gap:.21em}
+ #abilities .rune{width:3.4em;height:3.4em}
+ #status{bottom:1.9%;left:3%;font-size:.91em}#insignia,.vitals .name{display:none}
+ .vitals{width:clamp(136px,21vw,185px)}
+ #speak{bottom:6%;max-width:40%;font-size:1.14em}
+ #hint{font-size:1.23em}
+ #interact{font-size:1.24em;bottom:22%;padding:.69em 2.19em}
+ #interact kbd{display:none}
+ #touchHelp{display:block}#paper button{min-height:31px}
+ #meter{top:36%;bottom:auto;font-size:10px}
+}
+@media(max-aspect-ratio:4/5){
+ #heading,#arrive i,#alert small,#miniPause kbd{display:none}
+ #alert{top:22%;width:60vw;font-size:.93em}
+ #brief{top:4.7%;left:5%;width:64vw;font-size:1.14em}#mapCorner{right:6%;width:19vw}#openMap{width:100%}
+ #miniPause{top:calc(6.4% + 19vw);right:6%}
+ #arrive{top:26%}#hint{top:33%;font-size:1.28em;width:80vw}
+ #speak{bottom:31%;width:85vw;max-width:85vw;font-size:1.34em}
+ #interact{bottom:40%}#abilities{right:4%;bottom:5%;font-size:clamp(11px,3.42vw,17px);gap:.78em .66em}
+ #pad{left:4%;bottom:9.3%;width:28vw}#status{left:5%;bottom:4.82%}
+ #photo span{display:none}
+ #system,#atlas{grid-template-columns:1fr;gap:2.64em}
+ #paper{font-size:1.21em;width:85vw}#paper header{margin:0 0 1.24em}
+ .menuStack{grid-template-columns:1fr 1fr;gap:.26em .92em}
+ .guideKeys{grid-template-columns:1fr}
+ #worldMap{width:84vw;max-width:85vw;margin:auto}
+ #routes{gap:.4em 1.06em}
+}
+@media(max-height:470px){#guideCopy,#account{line-height:1.56;font-size:.99em}.menuStack button{font-size:1.22em;min-height:28px}#paper{margin:5vh auto}#paper header small{display:none}#atlas{gap:3.68vw}#relicShelf button{min-height:24px;font-size:1em}#miniPause{right:10em}}
+#hint{top:18%;padding:.45em 1.82em;font-size:1.18em;white-space:nowrap;background:linear-gradient(90deg,transparent,#061b24be 21%,#061b24be 79%,transparent)}
+#arrive{top:15.25%;font-size:.91em}
+@media(max-aspect-ratio:4/5){#hint{top:23%;font-size:1.21em}#arrive{top:19%;font-size:.78em}}
+#photo .photoChoices{position:absolute;top:4%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.4em;white-space:nowrap;font-size:1.16em}
+#photo .photoChoices button{min-width:4.2em;text-align:center}
+#photo .photoChoices button[aria-pressed=true]{color:#142532;background:#ecd7ac}
+#photo .photoChoices i{margin:0 .23em}
+#photo #moodBtn{color:#f4d194}#moodBtn::after{content:'　›';letter-spacing:-.17em}
+@media(max-width:720px){#photo .photoChoices{top:12%;font-size:.97em}#photo .topPhoto,#photo .photoActions{font-size:1em}.photoActions span{display:none}}
+body.watching #live,body.watching #meter{display:none!important}
+#reel{pointer-events:auto;position:fixed;inset:0;z-index:8;background:linear-gradient(to bottom,#05080b 0 7.2%,#05080b39 7.25%,transparent 21% 67%,#05080b12 73%,#05080b94 92.74%,#05080b 92.76%);font:1em var(--script);color:#f3e4c9;letter-spacing:.14em}
+#reel header{position:absolute;top:1.51vh;right:3.82vw;display:flex;gap:1.27em}
+#reel header button{font:1.13em var(--script);letter-spacing:.13em;padding:.35em .62em;color:#d6c3a4}
+#reel header button:hover,#reel header button:focus-visible{color:#fff2d0}
+#shotTitle{position:absolute;left:10.8%;width:max-content;white-space:nowrap;top:39%;text-align:center;color:#fff2d3;text-shadow:0 .1em .62em #15161c,0 0 1.4em #141312}
+#shotTitle strong{display:block;font:4.97em/1.12 var(--script);letter-spacing:.23em;margin-right:-.23em}
+#shotTitle i{display:block;width:102%;height:1px;margin:.94em 0;background:linear-gradient(90deg,transparent,#ecd9a7 19%,#fff5ca,#ecd9a7 81%,transparent)}
+#shotAct{font-size:1.36em;letter-spacing:.54em;margin-right:-.54em}
+#shotTitle small{position:absolute;top:.14em;left:105%;width:1.74em;white-space:normal;word-break:break-all;color:#ffeac9;line-height:1.36;font-size:1.09em;letter-spacing:.082em;border:1px solid #eeb98d9e;outline:1px solid #972c1c;padding:.33em .34em;background:#962920d9}
+#shotLine{position:absolute;bottom:11.54%;left:50%;width:min(67%,68em);text-align:center;transform:translateX(-50%);text-shadow:0 2px 8px #06090c,0 1px 4px #030509,0 0 1.28em #000;color:#fff2e2}
+#shotLine b{font:normal 1.23em var(--script);letter-spacing:.39em;color:#ffde9e}
+#shotLine b:before,#shotLine b:after{content:'';display:inline-block;width:3.78em;height:1px;background:linear-gradient(90deg,transparent,#e6ce90);vertical-align:middle;margin-right:1em}
+#shotLine b:after{transform:scaleX(-1);margin:0 0 0 .67em}
+#shotLine div{margin-top:.46em;font:1.58em/1.42 var(--script);text-wrap:balance}
+#shotTime{position:absolute;bottom:0;height:2px;left:0;right:0;transform-origin:0 50%;background:#d0b17966}
+@media(max-aspect-ratio:4/5){
+ #shotTitle{left:10%;top:59%;font-size:.68em}
+ #shotLine{width:86%}#shotLine div{font-size:1.23em}
+}
+#relicShelf .treasured{border-color:#e0be74a3;color:#f7dc9f;background:linear-gradient(110deg,#9367273d,#51351323)}
+#curio{display:grid;grid-template-columns:min(51%,58vh) 1fr;gap:10%;align-items:center;padding:.36em .95em 1.5em}
+#curio .inspectPiece{max-width:55vh;margin:auto;width:100%}
+#curio .jadeDisc{position:relative;width:100%;aspect-ratio:1;background:radial-gradient(circle,#75a59d3b 6%,#557a7428 45%,transparent 71%);isolation:isolate}
+#curio .jadeDisc:before,#curio .jadeDisc:after{content:'';position:absolute;inset:4%;border:1px solid #cfb78255;z-index:-1;border-radius:50%}
+#curio .jadeDisc:after{inset:2.6%;border-color:#c4ab7759 #c4ab7712;border-style:dashed;transform:rotate(-31deg)}
+#curioArt{cursor:grab;touch-action:none;position:absolute;width:100%;height:100%;transform:scaleY(-1);filter:drop-shadow(0 -1em 1.22em #021115aa)}
+#curioArt:focus{outline:none}
+#curioArt:focus-visible{outline:1px dashed #dfcd984d;outline-offset:.53em}
+#curioArt:active{cursor:grabbing}
+#inspectionTools,.turnPage,#curioRail{display:flex;align-items:center;gap:1.15em}
+#inspectionTools{justify-content:center;gap:.52em;margin:.7em 0 0}
+#inspectionTools button,.turnPage button{font:1.12em var(--script);color:#ead9b8;padding:.37em .79em .45em;border:1px solid #edd8ac56}
+#curio #curioName{margin:.41em 0 .19em;font-size:3.3em;color:#fff1cf;letter-spacing:.24em}
+#curioPlace{font:1.1em var(--script);color:#b5c4b6;letter-spacing:.17em}
+#curioStory{min-height:5.65em;margin:1.65em 0 1.22em;padding-top:1.29em;border-top:1px solid var(--line)}
+#curioRail{gap:.5em;margin:.45em 0 1.74em}
+#curioRail button{font:1.21em var(--script);padding:.29em;color:#cdbc99;border-bottom:1px solid transparent}
+#curioRail button[aria-current=true]{color:#f7ddae;border-bottom-color:#ceab70;background:#ae5b413b}
+#curioKeys{display:block;margin-top:2.05em;line-height:1.8}
+@media(max-aspect-ratio:4/5){
+ #curio{grid-template-columns:1fr;gap:1.7em;padding:0 .5em .5em}
+ #curio .inspectPiece{width:min(38vh,74vw)}
+ #curio #curioName{font-size:2.27em;margin-top:.24em}
+ #curioStory{min-height:0;margin:.89em 0;padding-top:.89em}
+ #curioRail{margin:.73em 0 1em;gap:.42em}
+ #curioKeys{margin-top:1em}
+}
+@media(max-height:480px){
+ #curio{grid-template-columns:min(46vw,52vh) 1fr;gap:8%}
+ #curio #curioName{font-size:2.2em;margin-top:.22em}
+ #curioStory{margin:.82em 0;min-height:3em;padding-top:.62em}
+ #curioRail{margin:.3em 0 .78em}
+ #curioKeys{display:none}
+}
+#adaptiveBtn{border-bottom:1px dashed #ddc38f61;font:1.08em var(--script);color:#e8cda8;text-align:left;letter-spacing:.12em;padding:.43em 0;margin-top:1.18em}
+#adaptiveBtn:before{content:'◇';padding-right:.75em;font-size:.81em}
+#adaptiveBtn[aria-pressed=true]:before{content:'◆';color:#8cd6c0}
+@media(max-height:540px){#adaptiveBtn{margin-top:.43em}}
+#curioArt{border-radius:50%}
+#curioArt:focus-visible{outline-color:#dfcd982a}
+.localName{position:absolute;left:0;top:0;white-space:nowrap;letter-spacing:.19em;font:1.1em var(--script);text-shadow:0 1px 4px #07141f,0 0 1em #081824;color:#fff3cf;background:linear-gradient(90deg,transparent,#05121e69,transparent);padding:.21em .97em}
+.localName:after{content:'';display:block;position:relative;margin:.33em auto 0;transform:rotate(45deg);width:.31em;height:.31em;border-bottom:1px solid #f5d897;border-right:1px solid #f5d897}
+#relicShelf button.selected,#relicShelf button.tracked{border-color:#e9ba7d;background:#f8c37135;color:#fff2cc}
+#localTalk{outline:none;position:fixed;inset:0;z-index:9;pointer-events:auto;background:linear-gradient(90deg,transparent 32%,#0b161e33 48%,#071421db 84%,#081421ea),linear-gradient(0deg,#070e1959,transparent 21%)}
+#localTalk article{position:absolute;left:60%;width:32.6%;top:50%;transform:translateY(-49%);font:1.02em var(--script);letter-spacing:.09em;text-shadow:0 .09em .4em #051224}
+#localTalk h2{font-weight:400;letter-spacing:.27em;font-size:2.7em;line-height:1.32;color:#fff5e0}
+#localTalk .thread{height:1px;background:linear-gradient(90deg,#f5dfa4,transparent);margin:1.1em .24em 1.29em}
+#localTalk .thread:before{content:'';width:.45em;height:.45em;display:block;transform:translate(-50%,-50%) rotate(45deg);background:#ebc98b;outline:1px solid #f9d696;outline-offset:.16em}
+#localTalk small{display:block;color:var(--gold);font-size:1.05em;line-height:1.8;min-height:1.84em}
+#localTalk p{font-size:1.43em;line-height:1.68;min-height:5.1em}
+#localTalk nav{display:grid;margin:1.86em 0 0;gap:.32em}
+#localTalk button{color:#eee5d6;font-size:1.29em;padding:.71em .81em;letter-spacing:.13em;text-align:left;text-shadow:0 2px 8px #07111b}
+#localTalk nav button{border-bottom:1px solid #dfcb9f35;background:linear-gradient(90deg,#9a947624,transparent 96%)}
+#localTalk nav button:hover,#localTalk nav button:focus-visible,#localTalk nav button.chosen{background:linear-gradient(90deg,#cca15760,transparent);color:#ffdf98}
+#localTalk kbd{margin-right:1.19em;font-size:.71em}
+#localTalk #localQuit{position:absolute;right:4.65%;top:4%;font:1.26em var(--script);color:#efdbb2}
+#localTalk #localQuit kbd{margin:0}
+@media(max-height:610px) and (min-aspect-ratio:1/1){
+ #localTalk article{font-size:clamp(10px,2.52vh,15px);width:38%;left:57%;top:53%}
+ #localTalk h2{font-size:2.21em}
+ #localTalk .thread{margin:.62em 0 1em}
+ #localTalk p{min-height:3.83em}
+ #localTalk nav{margin:.98em 0 0}
+ #localTalk #localQuit{font-size:1.02em;top:1%}
+}
+@media(max-aspect-ratio:1/1){
+ #localTalk{background:linear-gradient(0deg,#071420 0%,#081522df 42%,transparent 64%)}
+ #localTalk article{font-size:clamp(10px,min(3.51vw,1.74vh),21px);left:7%;top:auto;bottom:4%;width:86%;transform:none}
+ #localTalk h2{font-size:2.1em}
+ #localTalk .thread{margin:.75em .2em 1.05em}
+ #localTalk p{font-size:1.26em;min-height:3.6em}
+ #localTalk nav{margin:.6em 0 0}
+ #localTalk button{font-size:1.19em}
+}
+@media(pointer:coarse){#localTalk kbd{display:none}}
+#renderOptions{display:flex;flex-wrap:wrap;gap:.6em}
+#renderOptions #adaptiveBtn,#renderOptions #climateBtn{border:1px solid #ecd9996b;letter-spacing:.08em;padding:.54em 1.03em;background:#cfb4760c;color:#f1ce91;font:1.05em var(--script);margin:0}
+#renderOptions #adaptiveBtn:hover,#renderOptions #climateBtn:hover{color:#fff6dc;border-color:#e1c294ba}
+#photo #skyPhoto{margin-left:auto;margin-right:1.2em}
+@media(max-aspect-ratio:1/1){#photo #skyPhoto{margin-right:0}}
+#horseHintWord{font-weight:normal}
+#callSteed{position:absolute;display:none;align-items:center;justify-content:center;gap:.37em;font:1.09em var(--script);letter-spacing:.09em;left:3.69%;bottom:27%;padding:.42em .77em;background:linear-gradient(115deg,#0c1e29bc,#09181f5c);border:1px solid #f5eac991;color:#f4d692;border-radius:2.3em}
+#callSteed svg{width:1.56em;height:1.56em;fill:none;stroke:currentColor;stroke-width:1.82;stroke-linecap:round;stroke-linejoin:round}
+@media(pointer:coarse),(max-width:880px){
+ #callSteed{display:flex;bottom:46%}
+}
+@media(max-aspect-ratio:1/1){
+ #callSteed{left:5%;bottom:26.7%}
+}
+#photo .photoActions #shutter{min-width:7.9em;white-space:nowrap}
+@media(max-width:1040px) and (min-width:721px){
+ #photo .photoChoices{font-size:1.01em}
+ #photo .photoChoices button{min-width:3.7em;padding:.46em .39em}
+ #photo #skyPhoto{margin-right:.48em}
+}
+@media(max-width:470px){
+ #photo .photoChoices{gap:.27em;font-size:1em;max-width:96%}
+ #photo .photoChoices button{min-width:3.66em;padding:.54em .49em}
+}
+@media(max-width:342px){#photo .photoChoices{font-size:.91em}}
+#photo .photoChoices button:disabled{opacity:.52;cursor:default}
+#bestiary{position:absolute;left:4%;bottom:16%;max-width:17.3em;padding:1.06em 2.3em .98em 1.16em;background:linear-gradient(103deg,#061827c9 0%,#08253098 70%,transparent);font:1.13em/1.36 var(--script);text-shadow:0 2px 6px #000}
+#bestiary:before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(transparent,#e9cd8d,transparent)}
+#fieldRibbon{display:flex;gap:1.3em;align-items:center;letter-spacing:.16em;color:#f4dca8}
+#fieldRibbon span{font-size:.85em}
+#fieldRibbon small{font:italic 1.05em Georgia;color:#eac782}
+#fieldName{display:flex;align-items:center;margin:.45em 0 .4em;gap:1em}
+#fieldName b{font-size:1.76em;font-weight:normal;letter-spacing:.13em}
+#fieldName em{font:normal .88em var(--script);color:#f9e9c3;padding:.1em .37em;background:#7d3124da;border:1px solid #d89767;letter-spacing:.14em}
+#speciesNote{line-height:1.64;font-size:.91em;color:#ece7dc;letter-spacing:.065em}
+#fieldLedger{font-size:.777em;color:#f8dca2;letter-spacing:.11em;margin-top:.64em}
+@media(min-width:721px) and (max-width:1040px){
+ #photo .topPhoto b{font-size:.86em}
+ #photo .photoChoices{gap:.27em;left:47%}
+}
+@media(max-width:900px){
+ #photo .photoChoices{top:13%;left:50%}
+ #bestiary{font-size:1.03em;max-width:13.91em;padding-right:1.42em}
+}
+@media(max-width:620px),(max-height:514px){
+ #bestiary{left:3%;bottom:15.5%;font-size:.98em;max-width:14.81em;padding:.72em 2em .62em .91em}
+ #bestiary p{display:none}
+ #photo .photoChoices{gap:.21em;font-size:1em;max-width:99vw}
+ #photo .photoChoices button{min-width:3.24em;padding:.55em .39em}
+ #photo .photoChoices i{display:none}
+ #fieldName b{font-size:1.35em}
+ #fieldName{margin:.3em 0 0}
+}
+@media(max-width:360px){
+ #photo .photoChoices{font-size:.9em}
+ #photo .photoChoices button{min-width:3em;padding:.55em .28em}
+}
+@media(max-height:467px){#photo .photoChoices{top:16%}}
+@media(max-width:1020px){
+ #photo .photoChoices:has(#pose5:not([hidden])){top:13.5%;gap:.243em;max-width:98vw}
+ #photo .photoChoices:has(#pose5:not([hidden])) button{min-width:3.32em;letter-spacing:.026em;padding:.61em .4em}
+}
+@media(max-width:380px){
+ #photo .photoChoices:has(#pose5:not([hidden])){font-size:.93em}
+ #photo .photoChoices:has(#pose5:not([hidden])) button{min-width:2.98em;padding:.55em .27em}
+}
+@media(max-height:467px){#photo .photoChoices:has(#pose5:not([hidden])){top:16%}}
+#wideBoot,#wideReel{position:absolute;top:max(1.1vh,calc(var(--inT) + 3px));z-index:1}
+#wideBoot{right:max(3.5vw,calc(var(--inR) + 12px))}
+body:not(.loading) #wideBoot,body.loading #quickWide,body.loading #wideReel{display:none}
+#wideReel{left:max(3.5vw,calc(var(--inL) + 12px))}
+#reel header{right:max(3.82vw,calc(var(--inR) + 8px));top:max(1.51vh,calc(var(--inT) + 5px))}
+#reel header button{min-height:40px}
+#mapCorner{top:max(4.6%,calc(var(--inT) + 12px));right:max(3.22%,calc(var(--inR) + 12px))}
+.fordTwin{display:flex;gap:3px;align-items:center;position:absolute;right:calc(100% + clamp(10px,1.32vw,25px));top:-5px;white-space:nowrap}
+.fordTwin #miniPause{position:relative;inset:auto;isolation:isolate;width:44px;height:46px;pointer-events:auto;color:#ffebbf;touch-action:manipulation;border-radius:100%;background:none}
+.fordTwin #miniPause:before{inset:5px 4px}
+.fordTwin #miniPause svg{vertical-align:middle;stroke-width:3.5}
+#brief{top:max(5%,calc(var(--inT) + 10px));left:max(3.35%,calc(var(--inL) + 10px))}
+#heading{top:max(4.5%,calc(var(--inT) + 8px))}
+#pad,#status,#callSteed{margin-left:max(0px,calc(var(--inL) - 2.6vw))}
+#status{margin-bottom:max(0px,calc(var(--inB) - 1vh))}
+#abilities{margin-right:max(0px,calc(var(--inR) - 2.5vw));margin-bottom:max(0px,calc(var(--inB) - 3vh))}
+@media(pointer:coarse),(max-width:670px){
+ #mapCorner{width:min(7.3em,14vw)}
+ #openMap{width:100%}
+}
+@media(min-aspect-ratio:4/5) and (max-width:838px){
+ .fordTwin{flex-direction:column;gap:0;right:calc(100% + 6px);top:-5px}
+ .fordTwin .fordWide{font-size:13px;min-width:68px;padding:0 7px;gap:4px}
+}
+@media(max-aspect-ratio:4/5){
+ #brief{left:5%;top:max(4.7%,calc(var(--inT) + 10px));width:min(62vw,calc(90vw - 114px))}
+ #alert{top:max(22%,calc(max(4.6vh,var(--inT) + 12px) + 19vw + 64px))}
+ #arrive{top:max(19%,calc(max(4.6vh,var(--inT) + 12px) + 19vw + 58px))}
+ #mapCorner{right:5%;width:19vw}
+ .fordTwin{right:-4px;top:calc(100% + 6px);gap:2px}
+ .fordTwin .fordWide{min-width:67px;font-size:13px;gap:4px;padding:0 8px}
+ #hint{top:calc(max(4.6vh,var(--inT) + 12px) + 20vw + 75px)}
+ #reel header{gap:.36em}
+ #reel header button{padding:.32em .39em;letter-spacing:.05em}
+ #reel header kbd{display:none}
+ #wideBoot{top:max(1.2vh,calc(var(--inT) + 2px))}
+ #wait header{top:max(9.5vh,calc(var(--inT) + 56px))}
+}
+@media(max-width:390px){
+ #wideReel{min-width:66px;padding:0 7px;font-size:13px;gap:4px}
+ #reel header button{font-size:13px}
+}
+@media(max-width:626px) and (min-aspect-ratio:4/5){#heading{width:24vw}}
+@media(max-width:530px) and (min-aspect-ratio:4/5){
+ #heading{width:21vw}
+ #brief{width:37vw}
+ .fordTwin .fordWide{min-width:44px;padding:0}
+ .fordTwin .fordWide span{display:none}
+}
+/* Keep the display language independent of the save slot. */
+.wyLang{display:inline-flex;align-items:center;justify-content:center;position:relative;pointer-events:auto;min-height:2.42em;border:1px solid #ecd9996b;color:var(--gold);font:1.05em var(--sans);background:#cfb4760c;letter-spacing:0}
+.wyLang svg{position:absolute;left:.72em;width:1.16em;fill:none;stroke:currentColor;stroke-width:1.6;pointer-events:none}
+.wyLang::after{content:"";position:absolute;right:.88em;width:.37em;height:.37em;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-.12em) rotate(45deg);pointer-events:none}
+.wyLang select{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:.6em 1.95em .6em 2.37em;appearance:none;cursor:pointer;touch-action:manipulation}
+.wyLang:focus-within,.wyLang:hover{border-color:#efd2a4;color:#fff4d6}
+.wyLang option{background:#12232b;color:#fff2dd}
+#localeBoot{position:absolute;z-index:2;left:max(3.5vw,calc(var(--inL) + 12px));top:max(calc(1.1vh + 5px),calc(var(--inT) + 8px));background:linear-gradient(160deg,#1a302fe0,#08141cbf);border-radius:25px;font-size:14px;box-shadow:0 2px 6px #0410174f}
+#localeBoot select{height:36px;min-width:8em}
+body:not(.loading) #localeBoot{display:none}
+#localeMenu{order:5}
+#renderOptions{align-items:stretch}
+#paper #localeMenu select{font-size:.93em}
+:lang(en){font-kerning:normal}
+html[lang=en]{--script:Georgia,'Times New Roman',serif;--sans:'Segoe UI',Arial,sans-serif}
+html[lang=en] #wait h1{font-size:clamp(28px,min(7.25vw,11vh),138px);letter-spacing:.012em;margin:1.4vh 0 2vh}
+html[lang=en] #wait h1 span{right:auto;left:101.5%}
+html[lang=en] #wait header,html[lang=en] #wait main p{font-family:var(--sans);font-size:clamp(10px,1vw,17px);letter-spacing:.24em;text-transform:uppercase}
+html[lang=en] #wait main b{letter-spacing:.055em;font-style:italic;font-size:clamp(12px,1.37vw,25px)}
+html[lang=en] #wait footer{letter-spacing:.045em}
+html[lang=en] #wait h1 span,html[lang=en] .sigil,html[lang=en] #shotTitle small{font-family:KaiTi,STKaiti,serif}
+html[lang=en] #shotTitle strong{font-size:clamp(24px,min(5vw,9.5vh),118px);font-weight:400;letter-spacing:.018em;margin:0}
+html[lang=en] #shotAct{letter-spacing:.12em;font-size:clamp(12px,1.33vw,26px);margin:0}
+html[lang=en] #shotTitle small{left:103%;font-size:min(1.09em,1.25vw)}
+html[lang=en] #shotLine,html[lang=en] #shotLine div,html[lang=en] #speak,html[lang=en] #count{letter-spacing:.012em}
+html[lang=en] #shotLine div{font-size:clamp(15px,min(1.63vw,3.9vh),31px);line-height:1.29}
+html[lang=en] #shotLine b,html[lang=en] #speak b{letter-spacing:.08em;font-style:italic}
+html[lang=en] #shotLine{width:min(85%,54em);text-shadow:0 1px 5px #000,0 1px 3px #000,0 1px 1em #051019}
+html[lang=en] #reel header button{letter-spacing:.024em}
+html[lang=en] .fordWide{font:13px/1 var(--sans);letter-spacing:0}
+html[lang=en] #brief small{letter-spacing:.11em;text-transform:uppercase}
+html[lang=en] #brief #subtask{letter-spacing:.014em;text-transform:none;line-height:1.38;font-size:.87em;max-width:30em}
+html[lang=en] #chapter h2{letter-spacing:.025em;font-size:1.76em}
+html[lang=en] .task strong{letter-spacing:.012em}
+html[lang=en] #alert h2{letter-spacing:.04em;font-size:1.52em}
+html[lang=en] #wave{letter-spacing:.08em}
+html[lang=en] #arrive span,html[lang=en] #distance,html[lang=en] #hint,html[lang=en] #interact,html[lang=en] #speak,html[lang=en] #callSteed,html[lang=en] #shortcuts,html[lang=en] .name strong,html[lang=en] .localName{letter-spacing:.018em}
+html[lang=en] #speak span{line-height:1.21;text-wrap:balance}
+html[lang=en] #hint{white-space:normal;width:max-content;max-width:min(45vw,52em);line-height:1.32;text-wrap:balance}
+html[lang=en] #gauges{gap:.93em;font-size:.95em;letter-spacing:.02em}
+html[lang=en] #abilities span{font:.81em/1.16 var(--sans);letter-spacing:0;white-space:normal;max-width:5.65em;text-align:center;text-wrap:balance}
+html[lang=en] #abilities em{font-size:.675em}
+html[lang=en] #abilities button{width:3.85em}
+html[lang=en] #abilities button[data-code="KeyJ"] span,html[lang=en] #abilities button[data-code="KeyK"] span{max-width:5.15em}
+html[lang=en] #paper{letter-spacing:0}
+html[lang=en] #paper small{letter-spacing:.094em}
+html[lang=en] #paper h2{letter-spacing:.05em}
+html[lang=en] #paper h3{letter-spacing:.018em;font-size:1.7em}
+html[lang=en] #paper p,html[lang=en] #account{letter-spacing:.005em;line-height:1.49;max-width:45em}
+html[lang=en] #account{font-size:.92em}
+html[lang=en] .menuStack button{font-size:1.27em;letter-spacing:.018em;padding:.62em}
+html[lang=en] .guideKeys{gap:1.23em 1.4em;margin:1.72em 0 1.57em;font-size:.93em;letter-spacing:0}
+html[lang=en] #renderOptions #adaptiveBtn,html[lang=en] #renderOptions #climateBtn{letter-spacing:0;padding:.45em .7em;font:1em var(--sans)}
+html[lang=en] #paper #pins button{font-size:.95em;letter-spacing:0}
+html[lang=en] #paper #routes button{font-size:1.08em;gap:.45em}
+html[lang=en] #paper #routes button span{white-space:nowrap}
+html[lang=en] .menuRow button{letter-spacing:.02em;padding:.49em .93em}
+html[lang=en] #localTalk article,html[lang=en] #localTalk h2,html[lang=en] #localTalk button,html[lang=en] #curioPlace{letter-spacing:.015em}
+html[lang=en] #localTalk p{font-size:1.32em;line-height:1.41;min-height:4.3em;text-wrap:pretty}
+html[lang=en] #localTalk small{line-height:1.4}
+html[lang=en] #localTalk article{width:36.5%;left:57%}
+html[lang=en] #photo .topPhoto,html[lang=en] #photo .photoActions,html[lang=en] #bestiary,html[lang=en] #speciesName,html[lang=en] #speciesAction,html[lang=en] #photo .photoChoices{letter-spacing:0}
+html[lang=en] #photo .photoChoices{font-size:.995em;gap:.27em}
+html[lang=en] #photo .photoChoices button{min-width:3em;padding:.55em .6em}
+html[lang=en] #photo .topPhoto b{max-width:25%;font-size:.89em;font-weight:400}
+html[lang=en] #photo .topPhoto{gap:.42em}
+html[lang=en] #photo #skyPhoto{margin-right:.2em}
+html[lang=en] #fieldLedger,html[lang=en] #speciesNote{font-family:var(--sans);line-height:1.43;letter-spacing:0}
+html[lang=en] #shotTitle{left:8.1%}
+@media (max-width:1060px),(max-height:626px){
+  html[lang=en] #paper h3{font-size:1.49em}
+  html[lang=en] .guideKeys{gap:.84em .98em;font-size:.94em;margin:1.4em 0}
+  html[lang=en] .menuStack button{font-size:1.2em;padding:.46em}
+  html[lang=en] #shortcuts{font-size:.82em}
+  html[lang=en] #photo .photoChoices{left:47%;font-size:.95em}
+  html[lang=en] #localTalk article{width:39%;left:56%}
+}
+@media (pointer:coarse),(max-width:670px){
+  #localeMenu select{min-height:34px}
+  html[lang=en] #abilities{column-gap:.63em}
+  html[lang=en] #paper #touchHelp{line-height:1.41;margin-bottom:.81em}
+  html[lang=en] #reel header button{font-size:clamp(11px,1.43vw,17px)}
+  html[lang=en] #localTalk p{font-size:1.21em}
+  html[lang=en] #speak{max-width:39vw;font-size:1.2em}
+  html[lang=en] #shotTitle small{font-size:clamp(9px,1.3vw,17px)}
+  html[lang=en] #shotTitle{left:6%}
+}
+@media (max-width:880px){
+  html[lang=en] #photo .photoChoices{top:13%;left:50%;font-size:1em}
+  html[lang=en] #renderOptions #climateBtn,html[lang=en] #renderOptions #adaptiveBtn{font-size:.94em;min-height:30px}
+}
+@media (max-height:470px) and (min-aspect-ratio:4/5){
+  html[lang=en] #localTalk article{font-size:clamp(10px,2.68vh,13px);max-height:87vh;overflow-y:auto;top:54%;width:41%;left:55%;touch-action:pan-y}
+  html[lang=en] #localTalk p{min-height:0;font-size:1.17em;line-height:1.29}
+  html[lang=en] #localTalk h2{font-size:1.8em}
+  html[lang=en] #localTalk nav{margin-top:.43em}
+  html[lang=en] #localTalk button{font-size:1.22em;padding:.49em}
+  html[lang=en] #localTalk #localQuit{top:0}
+  html[lang=en] #localTalk .thread{margin:.52em 0 .66em}
+  html[lang=en] #photo .photoChoices{top:16%}
+  html[lang=en] #subtask{font-size:.84em}
+  html[lang=en] #renderOptions{gap:.37em}
+  html[lang=en] #shotLine div{font-size:14px}
+  html[lang=en] #shotLine{bottom:9%}
+  html[lang=en] #speak{bottom:4.7%;font-size:1.08em}
+}
+@media (max-aspect-ratio:4/5){
+  html[lang=en] #shotTitle{left:50%;transform:translateX(-50%);top:57%}
+  html[lang=en] #shotTitle strong{font-size:8.7vw}
+  html[lang=en] #shotAct{font-size:3.3vw;letter-spacing:.074em}
+  html[lang=en] #shotLine div{font-size:clamp(14px,4.29vw,22px)}
+  html[lang=en] #reel header{gap:.33em}
+  html[lang=en] #reel header button{letter-spacing:0;padding:.29em .38em}
+  html[lang=en] #wait h1{font-size:9.35vw}
+  html[lang=en] #wait h1 span{top:.32em;font-size:.23em}
+  html[lang=en] #wait main b{max-width:83vw;display:block;margin:auto;text-wrap:balance;line-height:1.55}
+  html[lang=en] #brief small{font-size:.69em;letter-spacing:.06em}
+  html[lang=en] #chapter h2{font-size:1.41em}
+  html[lang=en] #chapter{gap:.6em}
+  html[lang=en] .task{max-width:51vw;margin-top:1.02em}
+  html[lang=en] .task strong{font-size:1.1em}
+  html[lang=en] #speak{width:82%;max-width:82%;font-size:1.34em;bottom:32%}
+  html[lang=en] #hint{max-width:87vw}
+  html[lang=en] #localTalk article{width:86%;left:7%;top:auto;bottom:4.2%}
+  html[lang=en] #paper .menuStack button{padding:.54em .4em;font-size:1.066em}
+  html[lang=en] #paper #routes button{font-size:1em;flex-wrap:wrap;align-content:center}
+  html[lang=en] #paper #renderOptions{justify-content:flex-start}
+  html[lang=en] #paper #pins button{font-size:.82em}
+  html[lang=en] #paper #relicShelf button{font-size:.88em}
+  html[lang=en] #paper #pins button{min-height:22px}
+  html[lang=en] #photo .photoChoices{font-size:1em;justify-content:center;max-width:96vw;top:12%;flex-wrap:wrap;width:max-content}
+  html[lang=en] #photo .photoChoices button{font-size:1.08em;padding:.63em .47em}
+  html[lang=en] #photo .topPhoto b{display:none}
+  html[lang=en] #photo #skyPhoto{margin-left:0}
+  html[lang=en] #photo .topPhoto{font-size:1.16em}
+  html[lang=en] #photo .photoActions{font-size:1.19em}
+}
+@media (max-width:700px){
+  html[lang=en] .fordWide{font-size:12px;letter-spacing:0;padding-inline:8px}
+  html[lang=en] #quickWide{min-width:45px;width:46px}
+  html[lang=en] #quickWide span{display:none}
+  html[lang=en] #alert h2{font-size:1.35em}
+}
+@media (max-width:374px){
+  html[lang=en] #wideReel{min-width:45px;width:46px}
+  html[lang=en] #wideReel span{display:none}
+  html[lang=en] #reel header button{font-size:12px}
+}
+@media (max-width:600px),(max-height:430px){
+  #localeBoot select{font-size:13px;min-width:8.7em}
+  #localeBoot{font-size:13px}
+}</style>
+<script>'use strict'
+// Text belongs to a view, never to a save file or a model identifier.
+// Keep the original message beside each live node so a language switch
+// can redraw even an open dialogue without restarting the simulation.
+window.WY=(()=>{
+  const langKey='wuyin.language'
+  const messages=Object.assign(Object.create(null),{"温伯":"Uncle Wen","听潮客栈 · 掌柜":"Tidewatch Inn · Innkeeper","青芦":"Qinglu","听潮埠 · 船娘":"Tidewatch Pier · Ferrywoman","你爹每回来，都要两只碗。一只喝茶，一只倒扣着，压住那张写了十年的镖单。":"Your father always asked for two bowls. One for tea, the other upturned to hold his ten-year-old contract in place.","我头一回掌舵时，你娘就坐在船头。她折了两只纸燕，一只留给我，一只让水带走了。":"Your mother sat in the bow the first time I took the helm. She folded two paper swallows. One for me, one for the river.","我把铜铃挂在客栈西边的坡上。没风的时候，它倒响得最勤。":"I hung a bronze bell on the slope west of the inn. Funny how it rings most when the air is still.","过桥往右看，栖云关的旧渡册还在。翻到末页，瞧瞧谁付的船钱。":"Cross the bridge and look right for the old Cloudrest Pass ferry ledger. The last page tells you who paid the fare.","西山渡上岸往南走，落了一柄折扇。握在手里沉甸甸的。":"Go ashore at West Ferry and head south. Someone dropped a folding fan there. Heavier than it looks.","顺丹枫涧往东，山道尽头有一截红绳。那结法，只有月泠会。":"Follow Maple Ravine east. There’s a red cord at the end of the trail. Only Yue Ling ties that knot.","顺栖云关往北走，路的左边压着半张药方。背面也记得看。":"Head north from Cloudrest Pass. Look left of the trail for a torn prescription. Check the back, too.","丹枫涧东北方有块石头，圆得很。捡起来，听听像不像铃声。":"There’s a stone northeast of Maple Ravine, round as a bead. Pick it up. Doesn’t it sound like a bell?","从西山渡往西，山脚还有人磨墨。墨是热的，砚边却一个人也没有。":"Go west from West Ferry. Someone’s been grinding ink in the foothills. It’s still warm, but there’s no one by the inkstone.","七样旧物，两只燕子。你们找了这么久，原来要接的人一直在身边。":"Seven keepsakes, two swallows. After all that searching, the one you came to meet was beside you all along.","那张没结的账，总算可以划掉了。今儿我请客，回家的人，喝热茶。":"I can finally settle that old tab. Tea’s on the house today. Everyone coming home deserves a hot cup.","山上钟声停了。你们听，如今湖上只剩下两支桨声。":"The mountain bell’s gone quiet. Listen. Just the sound of two oars on the lake now.","门口的燕子又回来了。今年它俩把巢筑在一处了。":"The swallows are back above the door. This year they’ve built one nest between them.","三道山印都醒了。往北去，最高的那座山就是照夜坛。":"All three mountain seals are awake. Head north. Nightfall Altar stands on the highest peak.","山顶有人亮了灯。两枚燕印，记得一同带上去。":"Someone’s lit a lamp on the summit. Be sure to take both Swallow Seals.","上船么？顺水去瀑声矶，绕过白练就是西山渡。":"Need a crossing? Let the current take you to Falls Landing. West Ferry’s just beyond that veil of spray.","这身行头，跟你爹当年一个样。尝尝刚煮的松针茶，去去山寒。":"You look just like your father in that gear. Here, some fresh pine needle tea to take the chill off.","这第一碗是你的。第二碗，替我端给那边等你的姑娘。":"This bowl’s yours. Take the second one to the young lady waiting for you, will you?","气血已满　·　护印已复":"Health full · Wards restored","沿木栈道走到尽头，自有船等你。西山渡离旧钟台近，沿岸上山就行。":"A boat’s waiting at the end of the boardwalk. From West Ferry, climb the bank to Old Bell Tower.","登船后，点渡口名即可巡航":"Once aboard, tap a dock name to sail there.","栈桥上按 F 乘船　·　J 去瀑声矶　·　K 去西山渡":"F to board at the pier · J for Falls Landing · K for West Ferry","把扇骨凑到镖单背面，七处落墨的地方连在一起，正是一条回家的水路。":"Hold the fan ribs against the back of the contract. Connect the seven ink marks and you’ll see the waterway home.","七样都带回来了？我认得那松烟墨，用它写的字遇水才显。快去问问青芦。":"All seven? I know that pine soot ink. Wet the paper and the writing will appear. Go ask Qinglu.","山中拾遗　·　七件已齐":"Mountain Keepsakes · All seven found","七件旧物":"The Seven Keepsakes","打听遗物":"Ask about keepsakes","问起母亲":"Ask about Mother","问起父亲":"Ask about Father","打听渡口":"Ask about ferries","喝碗热茶":"Have some tea","雾隐山":"Wuyin Mountain","序 · 两枚燕印":"Prologue · Two Swallow Seals","月泠":"Yue Ling","这半枚燕印是娘留给我的。另一半，怎么在你手里？":"Mother left me half a Swallow Seal. How did you get the other half?","沈砚":"Shen Yan","十年前，有人托我爹送一趟镖。镖单上，只有你的名字。":"Ten years ago, Father signed an escort contract. It named only you.","走吧。今天我替他送到。":"Let’s go. Today I’ll see you there for him.","照夜坛":"Nightfall Altar","终 · 平安交镖":"Epilogue · Safe Arrival","两枚燕印，刚好合成一只归燕。你听，钟声停了。":"Two seals, one swallow flying home. Listen. The bell’s gone quiet.","镖单背面还有一行小字。平安抵达，请送镖人一同回家。":"Look, on the back. “Once you’re safe, bring your escort home.”","沈砚，这一趟换我送你。":"Shen Yan, it’s my turn to see you home.","穿过照影桥，再往北走。":"Cross Mirror Bridge, then head north.","听潮客栈":"Tidewatch Inn","栖云关":"Cloudrest Pass","丹枫涧":"Maple Ravine","旧钟台":"Old Bell Tower","风铃":"Wind Chime","写着故人的名字，一夜之间换了三回。":"It bears an old friend’s name. Overnight, the name changed three times.","渡册":"Ferry Ledger","栖云关收过十七次过路钱，最后一笔用燕印抵了。":"Seventeen tolls at Cloudrest Pass. The last was paid with a Swallow Seal.","折扇":"Folding Fan","扇骨上有把小尺，恰好够量出一枚燕印。":"A tiny ruler on one rib is just long enough to measure a Swallow Seal.","绛结":"Crimson Knot","这是月泠幼时的结法。两头一扯，就断作了两半。":"Yue Ling tied knots this way as a child. Pull both ends and it splits in two.","药笺":"Torn Prescription","纸背隐约有字。若两印相逢，请领路人回家。":"Faint words on the back. “When the seals meet, bring your guide home.”","铃舌":"Bell Clapper","铃中系的石珠，与涧水打磨出的别无二致。":"A stone bead hangs inside, just like the ones worn smooth by the stream.","松烟":"Pine Soot Ink","余墨还温。前面那人也只比我们快了半个时辰。":"The ink’s still warm. Whoever left it is barely an hour ahead of us.","听潮埠":"Tidewatch Pier","瀑声矶":"Falls Landing","西山渡":"West Ferry","翠鸟":"Kingfisher","桥东枯柳":"Bare willow east of Mirror Bridge","俯冲时双翅紧收，衔鱼回到同一截枯枝。":"It folds its wings tight to dive, then returns to the same bare branch with a fish in its bill.","蓝凤蝶":"Blue Swallowtail","萱草花间":"Among the daylilies","花茎随风起伏，蝶翼的蓝斑时隐时现。":"The stems sway in the breeze. Blue spots on the wings flash in and out of sight.","碧水蜻蜓":"Jade Dragonfly","荷叶边":"By the lotus leaves","停在卷叶上，四片翅膀各压出一道微光。":"It settles on a curled leaf. Each of its four wings catches a sliver of light.","丹顶鹤":"Red-crowned Crane","听潮浅汀":"Tidewatch Shoals","退潮的石滩上，两行足印一直通到芦丛。":"At low tide, two sets of tracks cross the stony shore and vanish among the reeds.","锦鲤":"Koi","照影桥下":"Under Mirror Bridge","逐波游过桥墩，偶尔跃起，落下两圈水纹。":"It rides the ripples past the bridge piers. Each leap leaves two widening rings.","梅花鹿":"Sika Deer","松林草甸":"Pinewood Meadow","风从坡底吹上来时，先抬头的是林边那一只。":"When the wind comes up the slope, the deer at the forest’s edge lifts its head first.","苍鹰":"Goshawk","北岭高空":"Above the North Ridge","借上升气流盘旋，偶尔振翅越过照夜坛。":"It circles on rising air. Now and then, a few wingbeats take it over Nightfall Altar.","静候":"Waiting","侧听":"Listening","入水":"Diving","衔鱼":"Carrying a fish","吞食":"Swallowing","惊飞":"Startled","停驻":"Perched","展翅":"Wings spread","飞离":"Flying off","避风":"Sheltering","滑翔":"Gliding","振翅":"Flapping","侧耳":"Ears pricked","小憩":"Resting","低首":"Grazing","奔跃":"Bounding","漫步":"Walking","涉水":"Wading","觅食":"Foraging","展翼":"Taking off","凌空":"Airborne","跃水":"Leaping","潜游":"Swimming","静观":"Watching","照影桥西 · 临水亭":"West of Mirror Bridge · Lakeside Pavilion","栖云关东 · 望山亭":"East of Cloudrest Pass · Mountain View Pavilion","西岭南麓 · 林中亭":"West Ridge, South Slope · Woodland Pavilion","东岭 · 观云亭":"East Ridge · Cloudwatch Pavilion","栖云关北 · 石阶旁":"North of Cloudrest Pass · By the Stone Steps","丹枫涧北 · 红叶亭":"North of Maple Ravine · Red Leaf Pavilion","西山口 · 松下":"West Pass · Beneath the Pine","三道封印在山里。听见铃声，就循着它走。":"Three seals lie in these hills. Follow the chimes.","雾到关前就散了。有人在等我们。":"The mist lifts at the pass. Someone’s waiting for us.","涧水倒着流，树上的红叶却不曾动。":"The stream runs uphill. Yet the red leaves don’t stir.","这口钟十年前就哑了。谁在敲？":"That bell fell silent ten years ago. Who’s ringing it?","两道影子只有一颗心。趁它们交错时合印！":"Two shadows, one heart. Use Twin Seal when they cross!","林中又有动静　·　第二阵":"Rustling in the trees · Wave 2","石阶已开，去听下一声铃。":"The steps are clear. Listen for the next chime.","这道红线，通往渡口。":"This red thread leads to the ferry.","沉钟醒了。山上该有人来接我们。":"The bell’s awake. Someone up there must be waiting for us.","把燕印交给我。下一趟，换我护你。":"Give me the Swallow Seal. Next time, I’ll protect you.","夜尽云开　·　雾隐山交镖":"Dawn breaks · Escort complete on Wuyin Mountain","已脱离战斗　·　再靠近可重新挑战":"Out of combat · Return to try again","沿水声往西，能到瀑声矶。":"Follow the water west to Falls Landing.","攒满三格墨势后可双环合印":"Twin Seal needs 3 Ink bars.","回护成功　·　护印 +1":"Guarded · +1 ward","它冲着护印来的！":"It’s after the ward!","月泠遇袭　·　按 E 回护":"Yue Ling targeted · E to Guard","三印未齐，照夜坛仍在沉睡。":"Nightfall Altar sleeps until we have all three seals.","歇脚　·　山行图":"Rest · Map","三渡相连。往后的路，水声也记得。":"All three crossings. The water knows our way now.","踏遍三渡　·　墨势已满":"All three landings reached · Ink full","手动掌舵":"Manual steering","伏魈":"Stalker","白面":"White Mask","鸣铃":"Bell Warden","自由视角":"Free camera","越过照影桥，栖云关就在对岸。路边的驿亭或许留着上一趟镖的线索。":"Cross Mirror Bridge to Cloudrest Pass. The roadside pavilion may hold a clue to the last escort job.","桥北的两阵伏魈截断山道，守住月泠的三道护印。":"Two waves of Stalkers block the trail north of the bridge. Protect Yue Ling’s three wards.","东边红枫成林，是白面藏身的涧谷。躲开它的落点再回身连斩。":"White Mask hides among the red maples in the eastern ravine. Dodge its leap, then turn and counter with Slash.","西岭古塔下传来铃音。等对方扑向月泠时回护，可以补回一道护印。":"A bell rings beneath the old tower on the west ridge. Use Guard as an enemy lunges at Yue Ling to restore one ward.","集齐三枚山印，在北面的照夜坛结束这趟护送。双魈相聚时出手，合印能同时伤到两者。":"Gather the three mountain seals and finish the escort at Nightfall Altar to the north. When the foes draw together, Twin Seal can hit both.","留意落点　守住护印":"Dodge the Strike · Protect the Wards","山路有尽　镖途未央":"The Trail Ends · The Journey Goes On","连解三印　再上照夜坛":"Break Three Seals · Climb to Nightfall Altar","走出红圈，或在落地前按 Shift 闪身。月泠被盯上时按 E 回护，守住护印，连斩第三段或挑墨可积攒墨势。":"Leave the red circle or press Shift to dodge just before impact. When enemies target Yue Ling, use Guard (E) to protect her wards. Build Ink with Ink Rise or the third hit of Slash.","山中铃声已息。案头多了一枚燕印，底下压着下次的镖单。你可以留下寻找七处遗物，也可以保留拾遗记录，再次挑战各阵。":"The bells have fallen silent. On your desk, a Swallow Seal holds down your next contract. Stay to find all seven keepsakes, or replay the battles without losing your collection.","栖云关、丹枫涧、旧钟台可自选次序。靠近石阵迎战，守好月泠的护印。击破三阵后，前往北面照夜坛。抵达的驿点可用山行图传送。":"Visit Cloudrest Pass, Maple Ravine and Old Bell Tower in any order. Approach each stone circle to fight and protect Yue Ling’s wards. Clear all three, then head north to Nightfall Altar. Use the Map to travel to any waypoint you’ve reached.","点小地图旁的全屏键可切换全屏。左下推动摇杆，按住闪身疾行。在开阔山道点唤马，骑乘后点循径可沿路前往标记处。走上码头可乘船，点渡口名自动巡航。拖动右侧空白区转动镜头，轻点右上角山行图可传送。长按连斩会自动衔接三段攻击，受到围攻时按回护保护月泠。":"Tap the button beside the minimap for fullscreen. Move with the lower-left stick. Hold Dodge to sprint. On open trails, tap Ride to call your horse, then Route to follow the path to your marker. Board at a pier and tap a dock name to sail there. Drag on the right to look around. Tap Map at top right to fast travel. Hold Slash for a three-hit combo. Use Guard to protect Yue Ling when surrounded."},{"在雾隐山与月泠同行，骑马过桥，乘舟听瀑，循着两枚燕印的来历送镖上山。":"Ride across Mirror Bridge with Yue Ling, take a boat past the falls and uncover the story of two Swallow Seals.","山 海 志":"Mountain Chronicle","卷 一":"Book I","两 枚 燕 印":"Two Swallow Seals","一水分双影　青山送客行":"Two shadows on the water, one road through the hills.","正在载入山林":"Entering the valley","山路暂歇":"Journey interrupted","重试":"Retry","流畅模式重试":"Try Performance mode","默认模式重试":"Retry with saved settings","请开启硬件加速后重试。":"Enable hardware acceleration, then try again.","载入时图形设备已重置。":"The graphics device reset while loading. ","图形设备已重置，本次行镖暂停。":"The graphics device reset. Your game is paused. ","重试会从最近保存的驿点继续。":"Retry from your last saved waypoint. ","可关闭其他图形程序后再试。":"Try closing other graphics applications first.","流畅模式会降低画面负载，保留原画质设置。":"Performance mode temporarily reduces graphics load and keeps your saved settings.","图形设备已重置":"Graphics device reset","雾隐山需要 WebGL 2，请开启浏览器硬件加速后刷新。":"Wuyin Mountain requires WebGL 2. Enable hardware acceleration in your browser and reload.","图形设备暂时断开，请重试。":"Graphics device disconnected. Please retry.","山路载入中断，请检查网络并重试。":"Loading interrupted. Check your connection and try again.","载入山海志":"Loading the chronicle","铺开山海志":"Opening the chronicle","踏勘栖云山道":"Tracing the mountain paths","筑桥　·　挂灯":"Raising bridges and lanterns","落松　·　染枫":"Planting pines and maples","等候朝云漫过山口":"Gathering clouds over the pass","燃起山灯":"Lighting the trail","铺设山色":"Painting the landscape","绘制沈砚":"Preparing Shen Yan","绘制月泠":"Preparing Yue Ling","布置山中遭遇":"Preparing encounters","磨亮水面与树影":"Polishing reflections","准备光影":"Preparing light and shade","烘焙色彩":"Preparing materials","烘出第一道山影":"Casting the first shadows","点亮听潮客栈":"Lighting Tidewatch Inn","风起栖云关":"The wind rises at Cloudrest Pass","进入全屏":"Enter fullscreen","全屏":"Full screen","还原":"Exit","退出全屏":"Exit fullscreen","请使用设备的返回键或浏览器菜单退出全屏。":"Use Back or the browser menu to exit fullscreen.","当前预览限制了全屏，请在浏览器中直接打开游戏链接。":"Fullscreen is disabled in this preview. Open the game link directly in your browser.","当前已是独立窗口，可用系统手势返回主屏幕。":"The game is already in its own window. Use the home gesture to leave.","此浏览器无法直接全屏。可在 Safari 的分享菜单中选择「添加到主屏幕」，再从桌面打开游戏。":"This browser cannot enter fullscreen. In Safari, tap Share, choose Add to Home Screen, then open the game from there.","全屏请求未获允许。请用系统浏览器打开游戏，或检查该网站的全屏权限。":"Fullscreen was blocked. Open the game in your default browser or check the site’s fullscreen permissions.","雾　隐　山　·　行　镖":"Wuyin Mountain · Escort","暂停":"Pause","山行图 M":"Map (M)","北":"N","东北":"NE","东":"E","东南":"SE","南":"S","西南":"SW","西":"W","西北":"NW","卯 时":"Dawn","子 时":"Midnight","山 雨":"Rain","沈 砚":"Shen Yan","墨势":"Ink","护印":"Wards","连斩":"Slash","挑墨":"Ink Rise","回护":"Guard","合印":"Twin Seal","闪身":"Dodge","跳跃":"Jump","空格":"Space","长按疾行":"Hold to sprint","锁定":"Lock on","唤马":"Ride","留影":"Photo","告辞":"Leave","开启声音　H":"Enable sound · H","跳过　空格":"Skip · Space","山行":"Free","雾隐山　/　山海志":"Wuyin Mountain  /  Journal","返回":"Back","山 行 图　　·　　选择地点":"Map  /  Select a waypoint","前往驿点":"Fast travel","缩小":"Zoom out","回正":"Reset","放大":"Zoom in","‹　上一件":"‹ Previous","下一件　›":"Next ›","拖动旋转　·　滚轮或双指缩放":"Drag to rotate · Scroll or pinch to zoom","继续行镖":"Resume","展开山行图":"Open map","实景留影":"Photo mode","调整画质":"Graphics","声音":"Sound","重温开场":"Replay opening","回到上一处驿点":"Last waypoint","再行一趟":"New journey","寻印 · 过关 · 交镖":"The escort contract","移动":"Move","自动走":"Auto-run","鼠标拖动":"Drag","视角":"Look","滚轮":"Scroll","远近":"Zoom","按住连斩":"Hold for combo","空格 J":"Space + J","坠星":"Plunge","挑墨打断":"Interrupt","回护月泠":"Guard Yue Ling","点按闪避 · 按住疾行":"Dodge / Hold to sprint","交谈 / 拾取 / 乘船":"Interact","地图":"Map","镜头回正":"Recenter","隐藏界面":"HUD","唤马 / 下马":"Ride / Dismount","循径":"Route","性能":"Stats","留影后按":"Photo, then","观物":"Wildlife","天时":"Weather","骑乘时勒马":"Rein in","切换天气和时辰　V":"Change weather and time (V)","动态调节会在持续掉帧时降低三维画面分辨率，保留界面和照片精度。":"Dynamically scale the 3D view when frames drop. UI and photo resolution stay unchanged.","渲染分辨率":"Resolution","雾隐山　 /　 留影":"Wuyin Mountain  /  Photo","切换天时":"Change weather","返回　Esc":"Back · Esc","镜头选择":"Camera views","山行　0":"Free camera (0)","沈砚　1":"Shen Yan (1)","月泠　2":"Yue Ling (2)","双人同框　4":"Both characters (4)","同行":"Duo","观察身边的生灵　5":"Nearby wildlife (5)","观察身边的足迹　6":"Nearby tracks (6)","寻迹":"Tracks","切换神态　3":"Change expression (3)","自然":"Neutral","山林物候":"Field notes","拖动环绕 · 滚轮远近 · G 隐藏":"Drag to orbit · Scroll to zoom · G to hide","保存照片　↵":"Save photo  ↵","连击":"hits","已解印":"Cleared","战斗中不可传送":"In combat","抵达后开放":"Undiscovered","循迹":"Track","已抵达":"Here","追踪":"Tracking","未寻":"Find","取消追踪":"Stop tracking","追踪遗物":"Track item","选择驿点":"Select a waypoint","流畅":"Performance","均衡":"Balanced","精致":"High","动态调节":"Dynamic","固定":"Fixed","声音　·　关":"Sound · Off","声音　·　开":"Sound · On","声音已关闭":"Sound off","声音已开启":"Sound on","雾 隐 山　 /　 镖 书":"Wuyin Mountain  /  Contract","雾 隐 山　 /　 再 起":"Wuyin Mountain  /  Retry","雾 隐 山　 /　 山 海 志":"Wuyin Mountain  /  Journal","山行图":"Map","镖人力竭":"Shen Yan fell","护印尽碎":"Wards shattered","平安交镖":"Safe arrival","暂歇":"Paused","重温尾声":"Replay ending","回听潮客栈":"Return to the inn","重试本场":"Retry battle","继续游历":"Keep exploring","已取消追踪":"Tracking off","下一种":"Next","浅笑":"Smile","凝神":"Focus","抬眉":"Curious","闭目":"Eyes shut","沈砚 · 双沿玄靴":"Shen Yan · Black riding boots","月泠 · 莲纹云履":"Yue Ling · Lotus slippers","坐骑 · 铁掌蹄印":"Mount · Horseshoe","到桥头、荷塘或林间寻找生灵":"Look near the bridge, lotus pond or forest.","到泥地或沙岸留下足迹，再靠近细看":"Walk on mud or sand, then look closely.","下一枚":"Next","切换足迹　3 / ← / →":"Switch track (3 / ← / →)","靠近荷塘、桥头或野生动物再观察":"Move closer to the lotus pond, bridge or wildlife.","保存中":"Saving…","导出失败，请重试":"Export failed. Please try again.","骑行":"Ride","进退":"Throttle","掌舵":"Steer","游湖　·　手动掌舵":"Lake · Manual steering","返航":"Return","停桨":"Brake","加速":"Speed up","接管":"Manual","上马":"Mounting","下马":"Dismount","骑行　·　骊影":"Riding · Liying","疾驰":"Gallop","勒马":"Brake","照影湖":"Mirror Lake","双魈临坛":"Defeat both guardians","击退伏魈":"Defeat the Stalkers","山中拾遗":"Find keepsakes","解开三道山印":"Break the three seals","守护月泠　·　红圈收拢时回护":"Guard Yue Ling as the ring closes","终 阵　·　照 夜 坛":"Final stand · Nightfall Altar","白面　·　鸣铃":"White Mask · Bell Warden","阵　破":"Cleared","晴晓":"Dawn","山雨":"Rain","月夜":"Moonlight","测量中…":"Measuring…","未寻得":"Not found","拾遗录":"Keepsakes","壹":"1","贰":"2","叁":"3","肆":"4","伍":"5","陆":"6","柒":"7","水浅　·　倒船或转向":"Shallows · Reverse or turn","先平息眼前的山魈":"Defeat the enemies first.","站稳后再唤马":"Stand still to call your horse.","离阵太近，稍退几步再唤马":"Step away from the battle to call your horse.","此处不便上马，请移至开阔山道":"Find an open stretch of trail to mount.","骊影　·　玉骢":"Liying · Yucong","已收缰":"Manual riding","先在山行图中标一处目的地":"Mark a destination on the Map first.","已在目的地附近":"You’re nearly there.","山路不通，回到大路再寻径":"No route found. Return to the main trail.","前路狭窄，已交还缰绳":"Narrow trail · Take the reins","三印未齐，先下马查看":"Dismount to find the remaining seals.","前方有敌　·　下马应战":"Enemies ahead · Dismount to fight"})
+  const raw=new WeakMap(),lookup=new WeakMap(),buttons=[]
+  const han=/[\u3400-\u9fff]/
+  const zh=/^(?:zh|cmn|yue)(?:[-_]|$)/i
+  const valid=x=>x==='en'||x==='zh'||x==='auto'
+  const device=()=>zh.test(navigator.languages?.[0]||navigator.language||'')?'zh':'en'
+  let choice='auto'
+  try{
+     const saved=localStorage.getItem(langKey)
+     if(valid(saved))choice=saved
+  }catch{}
+  let override
+  try{override=new URL(location.href).searchParams.get('lang')}catch{}
+  if(valid(override))choice=override
+  let locale=choice==='auto'?device():choice
+  const root=document.documentElement
+  root.lang=locale==='zh'?'zh-Hans':'en'
+  const names=word=>messages[word]||word
+  const prefix={
+     '解开山印':'Seal broken','循径':'Route','循迹':'Tracking','追踪':'Tracking','已标在山行图上':'On the map','拾遗':'Keepsake','天时':'Weather','画质':'Graphics','渲染分辨率':'Resolution',
+     '巡航':'Sailing to','停靠':'Docking at','乘船':'Board','唤船':'Call boat','靠岸':'Go ashore','抵达':'Arrived','已到近处':'Nearby','交谈':'Talk to','雾隐山':'Wuyin Mountain'
+  }
+  const ordered=[
+     [/^前往(.+)$/,x=>'Reach '+names(x)],
+     [/^解印 (\d+) \/ 4　　拾遗 (\d+) \/ 7　　观物 (\d+) \/ 7　　退敌 (\d+)　　完成 (\d+) 趟$/,(a,b,c,d,e)=>'Seals '+a+'/4   ·   Keepsakes '+b+'/7   ·   Wildlife '+c+'/7   ·   Foes '+d+'   ·   Clears '+e],
+     [/^山印　(\d+) \/ 3　　(.+)$/,(n,x)=>'Seals '+n+'/3  ·  '+(x==='合印交镖'?'Unite the seals':'Follow the chimes')],
+     [/^已寻 (\d+) \/ 7　·　(.+)$/,(n,x)=>n+'/7 found  ·  '+(x==='循金印寻物'?'Follow the gold marker':'Fast travel unlocked')],
+     [/^(.+)　·　(第 一 阵|第 二 阵)$/,(x,n)=>names(x)+' · Wave '+(n==='第 一 阵'?1:2)],
+     [/^余敌　(\d+)$/,n=>n+(n==='1'?' enemy left':' enemies left')],
+     [/^(.+)　！$/,x=>names(x)+' !'],
+     [/^(.+)　　(-?\d+(?:\.\d+)?) 米\/秒$/,(x,n)=>english(x)+'  ·  '+n+' m/s'],
+     [/^(-?\d+(?:\.\d+)?) 米\/秒　　渡口　(\d+) \/ 3$/,(v,d)=>v+' m/s · Docks '+d+'/3'],
+     [/^(‹　)?(\d+) 米(　›)?$/,(a,d,b)=>(a?'‹ ':'')+d+' m'+(b?' ›':'')],
+     [/^(回护|挑墨)尚需 ([\d.]+) 秒$/,(x,t)=>names(x)+' ready in '+t+' s'],
+     [/^拾取　(.+)$/,x=>'Pick up '+names(x)],
+     [/^锁定　(.+)$/,x=>'Locked on · '+names(x)],
+     [/^(.+)　·　已观 (\d+) \/ 7$/,(x,n)=>names(x)+' · Seen '+n+'/7'],
+     [/^附近 (\d+) 种生灵　5$/,n=>n+' nearby · Wildlife (5)'],
+     [/^附近 (\d+) 种　3 \/ ← \/ →$/,n=>n+' nearby (3 / ← / →)'],
+     [/^导出 (.+) 原画照片　Enter$/,n=>'Export at '+n+' (Enter)'],
+     [/^成像　(\d+) \/ (\d+)$/,(n,m)=>n+' / '+m],
+     [/^山中拾遗　(\d+) \/ 7$/,n=>'Keepsakes · '+n+'/7'],
+     [/^拾遗线索 (\d+)$/,n=>'Clue '+n],
+     [/^查看(.+)$/,x=>'Inspect '+names(x)],
+     [/^距此约 (\d+) 米。沿图中金环寻找，靠近后即可拾取。$/,n=>'About '+n+' m away. Follow the gold ring on the map, then move closer to pick it up.'],
+     [/^卷 (.)　 \/　 山 中 拾 遗$/,x=>'Keepsake '+names(x)+' / 7'],
+     [/^(.+) 三维细节，可拖动旋转$/,x=>names(x)+' · Drag to rotate the 3D model'],
+     [/^(晴晓|山雨|月夜)　V$/,x=>names(x)+' · V'],
+     [/^(.+)　·　(.+)$/,(a,b)=>prefix[a]&&prefix[a]+' · '+english(b)],
+     [/^(.+?)　(\d+) \/ (\d+)$/,(a,n,m)=>names(a)+'  '+n+' / '+m],
+     [/^(载入时图形设备已重置。|图形设备已重置，本次行镖暂停。)(重试会从最近保存的驿点继续。)(.+)$/,(a,b,c)=>names(a)+names(b)+names(c)]
+  ]
+  function english(msg){
+    if(msg in messages)return messages[msg]
+    if(!han.test(msg))return msg
+    for(const [pattern,convert] of ordered){
+       const match=pattern.exec(msg)
+       if(match){
+          const result=convert(...match.slice(1))
+          if(result)return result
+       }
+    }
+    if(msg.includes('WebGL 2')&&msg.includes(' FPS ')||msg.startsWith('测量中…\n')){
+       return msg.replace(/流畅|均衡|精致|固定|测量中…/g,names).replace(' 天空',' sky').replace(' · 波场',' · waves')
+    }
+    return msg
+  }
+  function t(value){
+     const source=String(value)
+     if(locale==='zh'||!han.test(source))return source
+     const trimmed=source.trim()
+     if(trimmed===source)return english(source)
+     const before=/^\s+/.test(source),after=/\s$/.test(source)
+     return (before?' ':'')+english(trimmed)+(after?' ':'')
+  }
+  function put(target,msg){
+     const node=typeof target==='string'?document.getElementById(target):target
+     if(!node)return
+     const src=String(msg??'')
+     const prev=raw.get(node)
+     if(prev&&prev.src===src&&prev.lang===locale)return
+     const view=t(src)
+     if(node.textContent!==view)node.textContent=view
+     if(han.test(src))raw.set(node,{src,lang:locale})
+     else if(prev)raw.delete(node)
+  }
+  function attr(el,name,msg){
+     let entry=lookup.get(el)
+     if(!entry){entry=Object.create(null);lookup.set(el,entry)}
+     const src=String(msg??'')
+     if(entry[name]?.src===src&&entry[name].lang===locale)return
+     const next=t(src)
+     if(el.getAttribute(name)!==next)el.setAttribute(name,next)
+     entry[name]={src,lang:locale}
+  }
+  function scan(first){
+    // Scope the walk to our own interface, excluding scripts and native
+    // language options. Text inside decorative Chinese seals is intentional.
+    for(const scope of [document.querySelector('title'),...document.querySelectorAll('meta[name][content]'),...['ui','wait','wideNotice','issue'].map(id=>document.getElementById(id))]){
+       if(!scope)continue
+       const walk=document.createTreeWalker(scope,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode(node){
+          if(node.nodeType===1&&node.matches('[data-seal],[data-lang],script,style,svg'))return NodeFilter.FILTER_REJECT
+          return NodeFilter.FILTER_ACCEPT
+       }})
+       let item=scope
+       while(item){
+          if(item.nodeType===1){
+             if(first)for(const field of ['title','aria-label','content']){
+                const val=item.getAttribute(field)
+                if(val&&han.test(val))attr(item,field,val)
+             }
+             else{
+                const states=lookup.get(item)
+                if(states)for(const name in states)attr(item,name,states[name].src)
+             }
+          }
+          const original=raw.get(item)
+          if(original)put(item,original.src)
+          else if(first&&item.nodeType===3&&han.test(item.data))put(item,item.data)
+          item=walk.nextNode()
+       }
+    }
+  }
+  function updateMenus(){
+    for(const control of buttons){
+       control.querySelector('[value=auto]').textContent=locale==='zh'?'自动 · 中文':'Auto · EN'
+       control.setAttribute('aria-label',locale==='zh'?'语言 / Language':'Language / 中文')
+       control.title=locale==='zh'?'语言 / Language':'Language / 中文'
+       control.value=choice
+    }
+  }
+  function set(mode,save=false){
+    if(!valid(mode))return
+    choice=mode
+    if(save){
+       try{if(mode==='auto')localStorage.removeItem(langKey);else localStorage.setItem(langKey,mode)}catch{}
+       try{
+          const addr=new URL(location.href)
+          if(addr.searchParams.has('lang')){addr.searchParams.delete('lang');history.replaceState(history.state,'',addr.href)}
+       }catch{}
+    }
+    const next=mode==='auto'?device():mode
+    if(locale!==next){
+       locale=next;root.lang=locale==='zh'?'zh-Hans':'en'
+       scan(false)
+       document.dispatchEvent(new Event('wuyinlanguage'))
+    }
+    updateMenus()
+  }
+  function mount(){
+     scan(true)
+     for(const control of document.querySelectorAll('select[data-lang]')){
+        buttons.push(control)
+        control.addEventListener('change',()=>{set(control.value,true);control.blur()})
+        for(const ev of ['keydown','keyup','pointerdown','touchstart','touchmove','wheel'])control.addEventListener(ev,e=>e.stopPropagation())
+     }
+     updateMenus()
+     window.addEventListener('languagechange',()=>{if(choice==='auto')set('auto')})
+  }
+  return {put,attr,t,mount,get en(){return locale==='en'},original:node=>raw.get(node)?.src||raw.get(node?.firstChild)?.src||node?.textContent}
+})()</script></head>
+<body class="loading">
+<div id="screen"></div>
+<div id="ui"><div id="live">
+ <section id="brief"><div id="chapter"><span class="sigil" aria-hidden="true" data-seal>雾<br>隐</span><div><small>雾　隐　山　·　行　镖</small><h2 id="place">听潮客栈</h2></div></div>
+  <div class="task"><i></i><div><strong id="objective"></strong><small id="subtask"></small></div></div>
+ </section>
+ <section id="heading"><div id="scale"></div><i id="focusPoint"></i><strong id="distance"></strong></section>
+ <section id="alert" hidden><small id="wave"></small><h2 id="enemy"></h2><div id="enemyBar"><i></i></div></section>
+ <div id="mapCorner"><div class="fordTwin"><button type="button" class="fordWide" id="quickWide" data-ford-screen="quick" aria-label="进入全屏" title="进入全屏"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="frameOut" d="M9 4H4v5M15 4h5v5M4 15v5h5M15 20h5v-5"/><path class="frameIn" d="M4 9h5V4M20 9h-5V4M9 20v-5H4M20 15h-5v5"/></svg><span data-wide-label>全屏</span></button><button type="button" id="miniPause" aria-label="暂停" title="暂停"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6V18M16 6V18"/></svg></button></div><button id="openMap" type="button" title="山行图 M"><canvas id="radar" width="301" height="301"></canvas><span>北</span></button><small><span id="skyHour">卯 时</span>　·　<kbd>M</kbd></small></div>
+ <div id="names"></div><div id="hits"></div>
+ <div id="arrive" hidden><i></i><span id="arriveText"></span><i></i></div>
+ <div id="hint"></div><div id="count"></div>
+ <button id="interact"><kbd>F</kbd><span id="useLabel"></span><b>◆</b></button>
+ <div id="speak"><b></b><span></span></div>
+ <div id="status">
+   <div id="insignia">
+    <svg viewBox="0 0 64 64"><path d="M32 3 60 32 32 61 4 32Z" fill="#09151be6" stroke="#cda973"/><path d="M7 37 32 62 57 37M8 27 32 4 56 27" stroke="#fde5ae" fill="none"/><path fill="#e5c591" d="M12 20Q26 25 34 33L36 25Q43 14 56 10L43 32L46 35Q39 37 35 36L19 50L27 37L16 38L25 34ZM16 18Q30 19 33 28L28 26Z"/></svg>
+   </div>
+   <div class="vitals"><div class="name"><strong>沈 砚</strong><span id="health"></span></div>
+    <div class="vitalbar"><i></i><b></b></div>
+    <div id="gauges"><div>墨势 <i></i><i></i><i></i></div><div>护印 <b></b><b></b><b></b></div></div>
+   </div>
+ </div>
+ <div id="pad"><i></i></div>
+ <div id="abilities">
+ <button data-code="KeyJ" aria-label="连斩"><div class="rune"><svg viewBox="0 0 48 48"><path d="M6 37Q34 35 41 7Q22 27 6 37ZM11 31Q17 21 34 12M18 38Q37 34 41 21"/></svg><i></i><strong></strong></div><em>J</em><span>连斩</span></button>
+ <button data-code="KeyK" aria-label="挑墨"><div class="rune"><svg viewBox="0 0 48 48"><path d="M10 35Q31 31 29 7L35 14M29 7L21 17M15 40Q41 32 34 19M9 29L13 27"/></svg><i></i><strong></strong></div><em>K</em><span>挑墨</span></button>
+ <button data-code="KeyE" aria-label="回护"><div class="rune"><svg viewBox="0 0 48 48"><path d="M25 5L39 12V23Q38 34 25 43Q10 33 10 23V12ZM16 25L24 14L32 25L24 34ZM24 17V31"/></svg><i></i><strong></strong></div><em>E</em><span>回护</span></button>
+ <button data-code="KeyQ" aria-label="合印"><div class="rune"><svg viewBox="0 0 48 48"><path d="M22 31A12 12 0 1 1 28 16M26 17A12 12 0 1 1 20 32M24 14L28 24L24 34L20 24Z"/></svg><i></i><strong></strong></div><em>Q</em><span>合印</span></button>
+ <button data-code="ShiftLeft" aria-label="闪身"><div class="rune"><svg viewBox="0 0 48 48"><path d="M6 30Q19 26 29 10L35 10Q29 26 6 30M11 36Q30 32 40 17M11 23L18 18M27 39L35 33"/></svg><i></i><strong></strong></div><em>Shift</em><span>闪身</span></button>
+ <button data-code="Space" aria-label="跳跃"><div class="rune"><svg viewBox="0 0 48 48"><path d="M9 24L24 8L39 24M24 9V39M14 35L24 25L34 35"/></svg><i></i><strong></strong></div><em>空格</em><span>跳跃</span></button>
+ </div>
+ <div id="shortcuts"><span><kbd>Shift</kbd> 长按疾行</span><span><kbd>Tab</kbd> 锁定</span><span id="horseHint"><kbd>X</kbd> <b id="horseHintWord">唤马</b></span><span><kbd>C</kbd> 留影</span><button id="openPause"><kbd>Esc</kbd> 暂停</button></div>
+ <button id="callSteed" type="button" aria-label="唤马"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 39Q17 33 15 26L8 28L5 24L11 14L17 10L17 5L23 9Q36 8 41 23Q33 17 31 20Q42 31 40 41L31 37Q25 41 10 39ZM17 10Q23 14 31 13M11 23L14 26M26 18Q29 27 20 31M14 17L17 16"/></svg><span>唤马</span></button>
+</div>
+<section id="localTalk" hidden tabindex="-1" role="dialog" aria-labelledby="localWho" aria-modal="true">
+ <button id="localQuit" type="button"><kbd>F</kbd>　告辞</button>
+ <article><small id="localRole"></small><h2 id="localWho"></h2><div class="thread"></div>
+ <p id="localLine" aria-live="polite"></p><small id="localResult" aria-live="polite"></small>
+ <nav><button id="localChoice0" type="button"><kbd>1</kbd><span></span></button><button id="localChoice1" type="button"><kbd>2</kbd><span></span></button><button id="localChoice2" type="button"><kbd>3</kbd><span></span></button></nav>
+ </article>
+</section>
+<div id="reel" hidden>
+  <button type="button" class="fordWide" id="wideReel" data-ford-screen="quick" aria-label="进入全屏" title="进入全屏"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="frameOut" d="M9 4H4v5M15 4h5v5M4 15v5h5M15 20h5v-5"/><path class="frameIn" d="M4 9h5V4M20 9h-5V4M9 20v-5H4M20 15h-5v5"/></svg><span data-wide-label>全屏</span></button>
+  <header><button id="shotSound" type="button">开启声音　H</button><button id="skipReel" type="button">跳过　空格 <span aria-hidden="true">»</span></button></header>
+  <div id="shotTitle"><strong id="shotName"></strong><i></i><div id="shotAct"></div><small aria-hidden="true" data-seal>山行</small></div>
+  <div id="shotLine" hidden><b id="shotWho"></b><div id="shotWords"></div></div>
+  <div id="shotTime"></div>
+</div>
+<div id="overlay" hidden><div id="paper">
+ <header><div><small id="folio">雾隐山　/　山海志</small><h2 id="panelTitle"></h2></div><button id="close"><kbd>Esc</kbd>　返回</button></header>
+ <div id="atlas" hidden>
+    <div id="worldMap"><canvas width="1120" height="1120"></canvas><div id="pins"></div><span>北</span></div>
+    <div class="journal"><small>山 行 图　　·　　选择地点</small><h3 id="selected"></h3><p id="description"></p>
+     <div id="routes"></div>
+     <div class="menuRow"><button id="tracking"></button><button id="travel">前往驿点</button></div>
+     <small id="relicTitle"></small><div id="relicShelf"></div>
+    </div>
+ </div>
+ <section id="curio" hidden>
+  <div class="inspectPiece">
+   <div class="jadeDisc"><canvas id="curioArt" width="768" height="768" tabindex="0"></canvas></div>
+   <div id="inspectionTools"><button id="curioMinus" aria-label="缩小">－</button><button type="button" id="curioReset">回正</button><button id="curioPlus" aria-label="放大">＋</button></div>
+  </div>
+  <div class="inscription"><small id="curioNo"></small><h3 id="curioName"></h3>
+   <div id="curioPlace"></div><p id="curioStory"></p><div id="curioRail"></div>
+   <div class="turnPage"><button id="curioPrev">‹　上一件</button><button id="curioNext">下一件　›</button></div>
+   <small id="curioKeys">拖动旋转　·　滚轮或双指缩放</small>
+  </div>
+ </section>
+ <div id="system" hidden><div class="menuStack">
+    <button id="continue">继续行镖</button><button id="mapBtn">展开山行图</button>
+    <button id="photoBtn">实景留影</button><button id="qualityBtn">调整画质</button><button id="soundBtn">声音</button>
+    <button id="watchStory" type="button">重温开场</button><button id="wideBtn" type="button" data-ford-screen="menu">全屏</button><button id="retreat">回到上一处驿点</button><button id="again">再行一趟</button>
+ </div><section class="guide"><h3 id="headingGuide">寻印 · 过关 · 交镖</h3><p id="guideCopy"></p>
+    <div class="guideKeys">
+     <div><kbd>W A S D</kbd> 移动　 <kbd>T</kbd> 自动走</div>
+     <div><kbd>鼠标拖动</kbd> 视角　<kbd>滚轮</kbd> 远近</div>
+     <div><kbd>J</kbd> 按住连斩　 <kbd>空格 J</kbd> 坠星</div>
+     <div><kbd>K</kbd> 挑墨打断　 <kbd>Q</kbd> 合印</div>
+     <div><kbd>E</kbd> 回护月泠　 <kbd>Tab</kbd> 锁定</div>
+     <div><kbd>Shift</kbd> 点按闪避 · 按住疾行</div>
+     <div><kbd>F</kbd> 交谈 / 拾取 / 乘船　 <kbd>M</kbd> 地图</div>
+     <div><kbd>R</kbd> 镜头回正　 <kbd>G</kbd> 隐藏界面</div>
+     <div><kbd>X</kbd> 唤马 / 下马　 <kbd>T</kbd> 循径</div>
+     <div><kbd>F3</kbd> 性能　 <kbd>H</kbd> 声音</div>
+     <div><kbd>C</kbd> 留影后按 <kbd>5</kbd> 观物</div>
+     <div><kbd>V</kbd> 天时　 <kbd>空格</kbd> 骑乘时勒马</div>
+    </div><p id="touchHelp">点小地图旁的全屏键可切换全屏。左下推动摇杆，按住闪身疾行。在开阔山道点唤马，骑乘后点循径可沿路前往标记处。走上码头可乘船，点渡口名自动巡航。拖动右侧空白区转动镜头，轻点右上角山行图可传送。长按连斩会自动衔接三段攻击，受到围攻时按回护保护月泠。</p>
+    <div id="renderOptions"><label class="wyLang" id="localeMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><ellipse cx="12" cy="12" rx="4.2" ry="9.3"/><path d="M3 9h18M3 15h18"/></svg><select data-lang aria-label="语言 / Language"><option value="auto">自动 · 中文</option><option value="zh" lang="zh-Hans">简体中文</option><option value="en" lang="en">English</option></select></label><button id="climateBtn" type="button" title="切换天气和时辰　V">天时</button><button id="adaptiveBtn" title="动态调节会在持续掉帧时降低三维画面分辨率，保留界面和照片精度。">渲染分辨率</button></div>
+    <div id="account"></div>
+ </section></div>
+</div></div>
+<div id="photo" hidden><div class="brackets"></div>
+ <div class="topPhoto"><b>雾隐山　 /　 留影</b><button id="skyPhoto" type="button">切换天时</button><button id="exitPhoto">返回　Esc</button></div>
+ <div class="photoChoices" role="group" aria-label="镜头选择"><button id="pose0" title="山行　0" aria-pressed="true">山行</button><button id="pose1" title="沈砚　1" aria-pressed="false">沈砚</button><button id="pose2" title="月泠　2" aria-pressed="false">月泠</button><button id="pose3" title="双人同框　4" aria-pressed="false">同行</button><button id="pose4" title="观察身边的生灵　5" aria-pressed="false">观物</button><button id="pose5" title="观察身边的足迹　6" aria-pressed="false" hidden>寻迹</button><i></i><button id="moodBtn" title="切换神态　3" hidden>自然</button></div>
+ <aside id="bestiary" hidden>
+   <div id="fieldRibbon"><small id="fieldNo"></small><span>山林物候</span></div>
+   <div id="fieldName"><b id="speciesName"></b><em id="speciesAction"></em></div>
+   <p id="speciesNote"></p>
+   <div id="fieldLedger"></div>
+ </aside>
+ <div class="photoActions"><span>拖动环绕 · 滚轮远近 · G 隐藏</span><button id="minus">−</button><button id="plus">＋</button><button id="shutter">保存照片　↵</button><span id="phototip"></span></div></div>
+<div id="meter" hidden></div></div>
+<div id="wait" role="status">
+ <label class="wyLang" id="localeBoot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><ellipse cx="12" cy="12" rx="4.2" ry="9.3"/><path d="M3 9h18M3 15h18"/></svg><select data-lang aria-label="语言 / Language"><option value="auto">自动 · 中文</option><option value="zh" lang="zh-Hans">简体中文</option><option value="en" lang="en">English</option></select></label>
+ <button type="button" class="fordWide" id="wideBoot" data-ford-screen="quick" aria-label="进入全屏" title="进入全屏"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="frameOut" d="M9 4H4v5M15 4h5v5M4 15v5h5M15 20h5v-5"/><path class="frameIn" d="M4 9h5V4M20 9h-5V4M9 20v-5H4M20 15h-5v5"/></svg><span data-wide-label>全屏</span></button>
+ <div class="hills"></div><div class="sun"></div>
+ <header>山 海 志　　<i>◆</i>　　卷 一</header>
+ <main><p>两 枚 燕 印</p><h1>雾隐山<span aria-hidden="true" data-seal>山行</span></h1><b>一水分双影　青山送客行</b></main>
+ <footer><span id="tip">正在载入山林</span><div><i></i></div><small id="stepNo">01%</small></footer>
+</div>
+<div id="issue" hidden><h2>山路暂歇</h2><p id="why"></p><button type="button" id="restore">重试</button><button type="button" id="lighter">流畅模式重试</button></div>
+<script>
+// A single safe launch uses the WebGL variants of the cloud, sky and water
+// solvers. It leaves the player's preferred mode and save untouched.
+window.FordSafeStart=location.hash==='#light'
+function retryFord(light){
+ if(light===window.FordSafeStart){location.reload();return}
+ location.hash=light?'light':''
+ location.reload()
+}
+document.getElementById('lighter').onclick=()=>retryFord(true)
+document.getElementById('restore').onclick=()=>retryFord(false)
+if(FordSafeStart){
+ document.getElementById('lighter').hidden=true
+ WY.put('restore','默认模式重试')
+}
+function explain(e){
+ const box=document.getElementById('issue')
+ if(box.dataset.graphics)return
+ box.hidden=false
+ WY.put('why',e?.message||e||'请开启硬件加速后重试。')
+}
+window.addEventListener('error',e=>{if(e.message)explain(e.error||e.message)})
+</script>
+<p id="wideNotice" role="status" aria-live="polite" hidden></p>
+<script>WY.mount()</script>
+<script>'use strict'
+// Lives outside the 3D boot sequence. A tap on the loading screen is already
+// a user activation; do not await a sound graph or a preload before using it.
+;(()=>{
+ const doc=document,root=doc.documentElement
+ const current=()=>doc.fullscreenElement||doc.webkitFullscreenElement||doc.webkitCurrentFullScreenElement
+ const inside=()=>!!(current()||doc.webkitIsFullScreen)
+ const standalone=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches
+ const controls=Array.from(doc.querySelectorAll('[data-ford-screen]'))
+ const note=doc.getElementById('wideNotice')
+ let timer=0,waiting=0,request=0
+ function notify(text){
+    clearTimeout(timer)
+    WY.put(note,text);note.hidden=false
+    timer=setTimeout(()=>{note.hidden=true},5600)
+ }
+ function sync(){
+    const active=inside(),label=active?'退出全屏':'进入全屏'
+    for(const button of controls){
+       WY.attr(button,'aria-label',label);WY.attr(button,'title',label)
+       button.classList.toggle('wideActive',active)
+       const text=button.querySelector('[data-wide-label]')||button
+       WY.put(text,active?(button.dataset.fordScreen==='quick'?'还原':'退出全屏'):'全屏')
+       button.removeAttribute('aria-busy')
+    }
+    clearTimeout(waiting);waiting=0
+ }
+ function help(){
+    if(inside())return '请使用设备的返回键或浏览器菜单退出全屏。'
+    if(window.top!==window.self)return '当前预览限制了全屏，请在浏览器中直接打开游戏链接。'
+    if(standalone())return '当前已是独立窗口，可用系统手势返回主屏幕。'
+    if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))
+       return '此浏览器无法直接全屏。可在 Safari 的分享菜单中选择「添加到主屏幕」，再从桌面打开游戏。'
+    return '全屏请求未获允许。请用系统浏览器打开游戏，或检查该网站的全屏权限。'
+ }
+ function failed(){sync();notify(help())}
+ function changed(){++request;note.hidden=true;sync()}
+ function toggle(){
+    if(waiting)return
+    const exit=inside(),code=++request
+    const owner=exit?doc:root
+    const fn=exit?(doc.exitFullscreen||doc.webkitExitFullscreen||doc.webkitCancelFullScreen):
+                         (root.requestFullscreen||root.webkitRequestFullscreen||root.webkitRequestFullScreen)
+    if(!fn||!exit&&(doc.fullscreenEnabled??doc.webkitFullscreenEnabled)===false){failed();return}
+    note.hidden=true
+    for(const b of controls)b.setAttribute('aria-busy','true')
+    const done=()=>{if(code===request){if(inside()!==exit)changed();else failed()}}
+    waiting=setTimeout(done,2450)
+    try{
+       const result=!exit&&fn===root.requestFullscreen?fn.call(owner,{navigationUI:'hide'}):fn.call(owner)
+       if(result?.then)result.then(done,()=>{if(request===code)failed()})
+    }catch{if(request===code)failed()}
+ }
+ for(const b of controls)b.addEventListener('click',e=>{
+    e.stopPropagation();toggle()
+    if(e.detail)b.blur()
+ })
+ doc.addEventListener('keydown',e=>{
+    if(((e.code==='Space'||e.code==='Enter')&&e.target?.closest?.('[data-ford-screen]'))||
+       (e.code==='Escape'&&inside()))e.stopImmediatePropagation()
+ },true)
+ for(const name of ['fullscreenchange','webkitfullscreenchange'])doc.addEventListener(name,changed)
+ for(const name of ['fullscreenerror','webkitfullscreenerror'])doc.addEventListener(name,failed)
+ window.addEventListener('pageshow',changed)
+ doc.addEventListener('visibilitychange',()=>{if(!doc.hidden)sync()})
+ sync()
+})()</script>
+<script>function fordAssets(n){WY.put("tip","载入山海志　"+n+" / 6");const a=n*4;document.getElementById("stepNo").textContent=a+"%";document.getElementById("wait").style.setProperty("--p",a/100)}</script>
+<script defer src="mountain/engine.js?v=d11b0f5fb739d3" onerror="explain('山路载入中断，请检查网络并重试。')" onload="fordAssets(1)"></script>
+<script defer src="mountain/land.js?v=043eb85d7dd1b3" onerror="explain('山路载入中断，请检查网络并重试。')" onload="fordAssets(2)"></script>
+<script defer src="mountain/cast.js?v=e67a2f8cf55459" onerror="explain('山路载入中断，请检查网络并重试。')" onload="fordAssets(3)"></script>
+<script defer src="mountain/rain.js?v=71924234f9d69b" onerror="explain('山路载入中断，请检查网络并重试。')" onload="fordAssets(4)"></script>
+<script defer src="mountain/grove.js?v=f3c43bf45d77fe" onerror="explain('山路载入中断，请检查网络并重试。')" onload="fordAssets(5)"></script>
+<script defer src="mountain/harbor.js?v=60da210200da68" onerror="explain('山路载入中断，请检查网络并重试。')"></script>
+</body></html>

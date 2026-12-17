@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c191c">
+<meta name="color-scheme" content="dark">
+<title>雾隐山 · 山行与战斗</title>
+<meta name="description" content="观看《雾隐山》中英双语实机短片，看看照影桥上的同行、栖云关的双燕合印，以及手机横竖屏下的游玩界面。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%23112730%22%2F%3E%3Cpath%20d%3D%22M4%2045%2023%2023%2029%2031%2041%2013%2060%2044%2043%2027%2047%2038%2040%2034%2028%2050%2022%2035Z%22%20fill%3D%22%23f0d297%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2216%22%20r%3D%226%22%20fill%3D%22%23df643e%22%2F%3E%3Cpath%20d%3D%22M6%2052q14-9%2025-4t26-2Q48%2057%2033%2053T6%2052Z%22%20fill%3D%22%23a1c4b9%22%2F%3E%3C%2Fsvg%3E">
+<script>
+let lang='auto'
+try{lang=localStorage.getItem('wuyin.language')||'auto'}catch{}
+const pref=new URL(location.href).searchParams.get('lang')
+if(['en','zh','auto'].includes(pref))lang=pref
+const en=lang==='en'||(lang!=='zh'&&!/^(zh|cmn|yue)([-_]|$)/i.test(navigator.languages?.[0]||navigator.language||''))
+if(en){
+  document.documentElement.lang='en'
+  document.title='Wuyin Mountain · On the Trail and in Battle'
+  document.querySelector('meta[name=description]').content='Watch the bilingual Wuyin Mountain gameplay trailer and see the touch layout in portrait and landscape.'
+}
+</script>
+<style>
+*{box-sizing:border-box}
+html{--gold:#efd29c;--pale:#fff2d6;--mist:#aac1b8;--line:#d9bf882f;--text:Georgia,"Songti SC","STSong","SimSun",serif;--ui:system-ui,"Microsoft YaHei",sans-serif;background:#0a1619;color:var(--pale);font:16px/1.65 var(--ui);scroll-padding-top:1.3rem}
+html:lang(en) [lang=zh],html:lang(zh) [lang=en]{display:none!important}
+body,h1,h2,p,figure{margin:0}
+body{min-height:100vh;background:radial-gradient(ellipse 86% 53% at 50% 13%,#1e3839 0%,transparent 89%),linear-gradient(155deg,#0c191d,#091415 80%);padding:env(safe-area-inset-top) max(20px,env(safe-area-inset-right),env(safe-area-inset-left)) max(25px,env(safe-area-inset-bottom))}
+main,header,footer{width:min(1120px,100%);margin:auto}
+header,footer,.bar,nav,.actions,header a{display:flex;align-items:center;justify-content:space-between;gap:1.2em}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+nav{gap:1.65rem}
+a{color:inherit;text-decoration:none}
+a:hover{color:white}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+.brand{display:flex;gap:12px;align-items:center}
+.brand b{font:500 30px/1.1 KaiTi,STKaiti,var(--text);letter-spacing:.13em}
+.brand span{font:12px/1.4 var(--text);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.seal{border:1px solid #efb999ab;outline:1px solid #8b3e24;background:#833722;font:normal 12px/1.06 KaiTi,STKaiti,var(--text);padding:2px 3px;color:#ffebc4}
+nav{font-size:14px}
+.playGame{justify-content:center;gap:.75em;border:1px solid #f4dbaa;color:#112226;border-radius:2px;padding:.61em 1.19em;background:var(--gold);font-weight:600;min-height:44px}
+.playGame:hover{color:#111a14;background:#ffedcb}
+.playGame svg{height:1.13em;width:1.3em}
+article{width:min(100%,max(700px,123svh));margin:0 auto}
+.bar{align-items:end;padding:clamp(20px,3.1vh,46px) 0 17px}
+h1,h2{font:400 clamp(26px,3.25vw,48px)/1.16 var(--text);letter-spacing:.095em;text-wrap:balance}
+h1:lang(en),h2:lang(en){letter-spacing:0}
+.kicker,.info,footer{font-size:13px;letter-spacing:.09em;color:var(--mist)}
+.kicker{display:flex;align-items:center;gap:.8em;letter-spacing:.17em;color:var(--gold);margin-bottom:10px}
+.kicker:before{content:"";display:block;height:1px;width:28px;background:currentColor}
+.info{white-space:nowrap;margin-bottom:.27rem;font-size:12px}
+.player{position:relative;isolation:isolate;box-shadow:0 20px 58px #0005;background:#071312}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:black;border:1px solid var(--line)}
+.player:after,.player:before{content:"";display:block;position:absolute;pointer-events:none;width:24px;height:24px;border-color:var(--gold);border-style:solid;z-index:1;opacity:.76}
+.player:before{left:-3px;top:-3px;border-width:2px 0 0 2px}
+.player:after{right:-3px;bottom:-3px;border-width:0 2px 2px 0}
+#start{position:absolute;inset:0;width:100%;height:100%;border:0;background:linear-gradient(0deg,#05101359,transparent 30%);cursor:pointer;color:var(--pale);padding:0;display:grid;place-items:center}
+#start[hidden]{display:none}
+#start svg{width:clamp(48px,7vw,90px);height:auto;overflow:visible;background:#0b1e23a6;border-radius:50%;box-shadow:0 0 0 1px #efd29ce0,0 0 0 6px #0c1a1e61;transition:transform .25s,background .25s}
+#start:hover svg{transform:scale(1.07);background:#0b1e23dd}
+.duration{position:absolute;right:1em;bottom:.8em;font:14px/1.5 var(--text);letter-spacing:.065em;background:#04111896;padding:.1em .64em}
+.actions{align-items:baseline;margin-top:20px;position:relative}
+.actions p,.details p{color:#c6d6cf;line-height:1.82;text-wrap:pretty}
+.actions a{color:var(--gold);white-space:nowrap;font-size:14px}
+.actions a:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}
+#mobile{border-top:1px solid var(--line);margin-top:clamp(52px,9vh,115px);padding:clamp(32px,6.5vh,72px) 0;display:grid;grid-template-columns:26fr 74fr;gap:0 clamp(26px,5vw,68px);align-items:center}
+#mobile figure{grid-row:1/3}
+#mobile figure a{display:block}
+#mobile img{width:100%;height:auto;display:block;outline:1px solid #edd09c63}
+#mobile a:hover img{outline-color:var(--gold)}
+.details{padding-bottom:25px}
+.details p{max-width:44em;margin-top:16px}
+h2{font-size:clamp(25px,2.75vw,40px)}
+footer{border-top:1px solid var(--line);padding-top:24px;gap:.8em;letter-spacing:.03em}
+footer a{color:var(--gold)}
+@media(max-width:770px){
+  header{padding:17px 0}.brand span,nav a:first-child{display:none}.brand b{font-size:26px}
+  nav{gap:15px;font-size:13px}.playGame{padding:.55em .88em}.actions p,.details p{font-size:15px}
+  .bar{align-items:center}.info,.kicker{font-size:11px}.actions{flex-wrap:wrap;gap:.69em;margin-top:16px}
+  #mobile{grid-template-columns:27fr 70fr;gap:24px 18px}
+  .details{grid-area:1 / 1 / 2 / 3;padding-bottom:0}
+  #mobile figure{grid-row:2}.details p{margin-top:12px}
+  footer{flex-wrap:wrap;font-size:12px}
+}
+@media(max-width:510px){
+  body{padding-inline:16px}.brand{gap:8px}.brand b{font-size:24px;letter-spacing:.04em}.playGame svg{display:none}.seal{font-size:11px}
+  .info{display:none}.bar{padding:27px 0 16px}.kicker{margin-bottom:8px}#mobile{margin-top:34px;padding:29px 0}
+}
+@media(max-height:530px) and (orientation:landscape){
+  header{padding:10px 0}.bar{padding:16px 0 9px}.bar .kicker{display:none}
+  nav .playGame{min-height:34px}.brand b{font-size:24px}article{width:min(100%,150svh)}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><i class="seal" aria-hidden="true">山<br>行</i><b>雾隐山</b><span>Wuyin Mountain</span></div>
+  <nav>
+    <a href="#mobile"><span lang="zh">手机试玩</span><span lang="en">On mobile</span></a>
+    <a id="other" href="?lang=en" hreflang="en">English</a>
+    <a class="playGame" href="../"><span lang="zh">进入游戏</span><span lang="en">Play now</span><svg aria-hidden="true" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 8h18M11 1l7 7-7 7"/></svg></a>
+  </nav>
+</header>
+<main>
+  <article>
+    <div class="bar">
+      <div>
+        <div class="kicker"><span lang="zh">雾隐山 · 实机短片</span><span lang="en">WUYIN MOUNTAIN · GAMEPLAY</span></div>
+        <h1><span lang="zh">山行与战斗</span><span lang="en">On the Trail and in Battle</span></h1>
+      </div>
+      <span class="info"><span lang="zh">中英双语</span><span lang="en">中文 / EN</span> &nbsp; · &nbsp; 720p</span>
+    </div>
+    <div class="player">
+      <video id="film" width="1280" height="720" controls playsinline preload="none" poster="wuyin.jpg" src="wuyin.mp4"></video>
+      <button type="button" id="start" hidden><svg aria-hidden="true" viewBox="0 0 72 72"><path fill="currentColor" d="M30 21L52 36 30 51Z"/></svg><span class="duration">00:38</span></button>
+    </div>
+    <div class="actions">
+      <p><span lang="zh">十年前的镖单上，只有月泠的名字。如今，沈砚带着半枚燕印，和她一同上山。</span><span lang="en">Ten years ago, an escort contract named only Yue Ling. Now Shen Yan rides with her, carrying half a Swallow Seal.</span></p>
+      <a href="wuyin.mp4"><span lang="zh">打开视频文件</span><span lang="en">Open MP4</span> ↗</a>
+    </div>
+  </article>
+  <section id="mobile">
+    <figure><a href="mobile-portrait.jpg"><img loading="lazy" width="927" height="2016" src="mobile-portrait.jpg" alt="竖屏下两人走上照影桥，摇杆和六个技能键位于屏幕下方。"></a></figure>
+    <div class="details">
+      <div class="kicker"><span lang="zh">触屏操作</span><span lang="en">TOUCH CONTROLS</span></div>
+      <h2><span lang="zh">竖屏过桥，横屏破阵</span><span lang="en">Cross the bridge. Turn for battle.</span></h2>
+      <p><span lang="zh">从照影桥走到栖云关，转动手机就能换个视野。左手推摇杆，右手拖动镜头。看准红圈闪身，攒满三格墨势，点「合印」迎敌。小地图旁可以切换全屏。</span><span lang="en">Rotate your phone to widen the view without leaving the game. Steer with the left stick and drag on the right to look around. Dodge the red circle, fill three Ink marks and tap Twin Seal. The fullscreen button sits beside the minimap.</span></p>
+    </div>
+    <a href="mobile-landscape.jpg"><img loading="lazy" width="2016" height="927" src="mobile-landscape.jpg" alt="横屏栖云关战斗，合印八连击，双燕掠过法阵。"></a>
+  </section>
+</main>
+<footer><span><span lang="zh">横竖屏画面取自浏览器手机触控模拟</span><span lang="en">Both views captured with mobile touch emulation.</span></span><a class="launch" href="../"><span lang="zh">前往听潮客栈</span><span lang="en">Start at Tidewatch Inn</span> →</a></footer>
+<script>
+const first=document.getElementById('start'),film=document.getElementById('film')
+const other=document.getElementById('other')
+if(en){
+  other.textContent='中文';other.href='?lang=zh';other.hreflang='zh-Hans'
+  document.images[0].alt='Portrait view of Shen Yan and Yue Ling on Mirror Bridge, with the stick and six controls below.'
+  document.images[1].alt='Landscape view of an eight-hit Twin Seal combo at Cloudrest Pass.'
+}
+if(pref==='en'||pref==='zh')for(const a of document.querySelectorAll('.playGame,.launch'))a.href='../?lang='+pref
+first.setAttribute('aria-label',en?'Play the trailer':'播放实机短片')
+film.setAttribute('aria-label',document.title)
+first.hidden=false
+film.controls=false
+function activate(){
+  first.hidden=true
+  film.controls=true
+  const box=film.getBoundingClientRect()
+  if(box.height<innerHeight-8&&(box.bottom>innerHeight-5||box.top<5))film.scrollIntoView({block:'center'})
+}
+first.onclick=()=>{activate();film.play().catch(()=>{film.controls=true})}
+film.addEventListener('play',activate)
+film.addEventListener('error',activate)
+</script>
+</body>
+</html>
