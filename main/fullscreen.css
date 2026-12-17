@@ -1,0 +1,10 @@
+:root{--inL:env(safe-area-inset-left,0px);--inR:env(safe-area-inset-right,0px);--inT:env(safe-area-inset-top,0px);--inB:env(safe-area-inset-bottom,0px)}
+.fordWide{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;flex:none;gap:6px;min-width:76px;height:46px;padding:0 10px;background:none;border:0;cursor:pointer;touch-action:manipulation;pointer-events:auto;white-space:nowrap;color:#ffebbf;font:14px/1 KaiTi,STKaiti,"Songti SC",serif;letter-spacing:.06em;text-shadow:0 1px 3px #061922;outline-offset:1px;border-radius:24px;-webkit-tap-highlight-color:transparent}
+.fordWide:before,.fordTwin #miniPause:before{content:"";position:absolute;inset:5px 0;z-index:-1;border:1px solid #e6cf987c;border-radius:24px;background:linear-gradient(160deg,#1a302fe0,#08141cbf);box-shadow:0 2px 6px #0410174f,inset 0 0 0 2px #152729bb}
+.fordWide svg,.fordTwin #miniPause svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.fordWide:not(.wideActive) .frameIn,.fordWide.wideActive .frameOut{display:none}
+.fordWide:active:before,.fordTwin #miniPause:active:before{background:#5f4a2aeb;border-color:#fae4b7}
+.fordWide:focus-visible,.fordTwin #miniPause:focus-visible{outline:2px solid #ffdf99}
+@media(hover:hover){.fordWide:hover:before,.fordTwin #miniPause:hover:before{border-color:#f4d293;background:#293634e8}}
+#wideNotice{position:fixed;left:50%;transform:translateX(-50%);top:max(20%,calc(var(--inT) + 66px));box-sizing:border-box;width:max-content;max-width:min(84vw,480px);margin:0;padding:.78em 1.33em;border:1px solid #d2b9828c;border-radius:7px;background:#0b1b21f7;box-shadow:0 4px 30px #06171f48;font:14px/1.72 "Microsoft Yahei","PingFang SC",sans-serif;color:#fff0ce;text-align:left;pointer-events:none;z-index:98}
+#wideNotice[hidden]{display:none}

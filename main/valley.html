@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#101e21"><meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="雾隐山"><meta name="apple-mobile-web-app-title" content="雾隐山">
+<meta name="description" content="在雾隐山与月泠同行，骑马过桥，乘舟听瀑，循着两枚燕印的来历送镖上山。">
+<title>雾隐山</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%23112730%22%2F%3E%3Cpath%20d%3D%22M4%2045%2023%2023%2029%2031%2041%2013%2060%2044%2043%2027%2047%2038%2040%2034%2028%2050%2022%2035Z%22%20fill%3D%22%23f0d297%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2216%22%20r%3D%226%22%20fill%3D%22%23df643e%22%2F%3E%3Cpath%20d%3D%22M6%2052q14-9%2025-4t26-2Q48%2057%2033%2053T6%2052Z%22%20fill%3D%22%23a1c4b9%22%2F%3E%3C%2Fsvg%3E">
+<style>/*STYLE*/</style>
+<script>/*LANGUAGE*/</script></head>
+<body class="loading">
+<div id="screen"></div>
+<div id="ui"></div>
+<div id="wait" role="status">
+ <label class="wyLang" id="localeBoot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><ellipse cx="12" cy="12" rx="4.2" ry="9.3"/><path d="M3 9h18M3 15h18"/></svg><select data-lang aria-label="语言 / Language"><option value="auto">自动 · 中文</option><option value="zh" lang="zh-Hans">简体中文</option><option value="en" lang="en">English</option></select></label>
+ <button type="button" class="fordWide" id="wideBoot" data-ford-screen="quick" aria-label="进入全屏" title="进入全屏"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="frameOut" d="M9 4H4v5M15 4h5v5M4 15v5h5M15 20h5v-5"/><path class="frameIn" d="M4 9h5V4M20 9h-5V4M9 20v-5H4M20 15h-5v5"/></svg><span data-wide-label>全屏</span></button>
+ <div class="hills"></div><div class="sun"></div>
+ <header>山 海 志　　<i>◆</i>　　卷 一</header>
+ <main><p>两 枚 燕 印</p><h1>雾隐山<span aria-hidden="true" data-seal>山行</span></h1><b>一水分双影　青山送客行</b></main>
+ <footer><span id="tip">正在载入山林</span><div><i></i></div><small id="stepNo">01%</small></footer>
+</div>
+<div id="issue" hidden><h2>山路暂歇</h2><p id="why"></p><button type="button" id="restore">重试</button><button type="button" id="lighter">流畅模式重试</button></div>
+<script>
+// A single safe launch uses the WebGL variants of the cloud, sky and water
+// solvers. It leaves the player's preferred mode and save untouched.
+window.FordSafeStart=location.hash==='#light'
+function retryFord(light){
+ if(light===window.FordSafeStart){location.reload();return}
+ location.hash=light?'light':''
+ location.reload()
+}
+document.getElementById('lighter').onclick=()=>retryFord(true)
+document.getElementById('restore').onclick=()=>retryFord(false)
+if(FordSafeStart){
+ document.getElementById('lighter').hidden=true
+ WY.put('restore','默认模式重试')
+}
+function explain(e){
+ const box=document.getElementById('issue')
+ if(box.dataset.graphics)return
+ box.hidden=false
+ WY.put('why',e?.message||e||'请开启硬件加速后重试。')
+}
+window.addEventListener('error',e=>{if(e.message)explain(e.error||e.message)})
+</script>
+<p id="wideNotice" role="status" aria-live="polite" hidden></p>
+<script>WY.mount()</script>
+<script>/*FULLSCREEN*/</script>
+<script>/*GAME*/</script>
+</body></html>

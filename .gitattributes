@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.webp binary
+*.dat binary
+*.z binary
+*.bin binary
+*.mp4 binary
+actors/three.min.js linguist-vendored
+assets/packed/** linguist-generated

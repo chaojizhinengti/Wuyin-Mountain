@@ -1,0 +1,152 @@
+/* Keep the display language independent of the save slot. */
+.wyLang{display:inline-flex;align-items:center;justify-content:center;position:relative;pointer-events:auto;min-height:2.42em;border:1px solid #ecd9996b;color:var(--gold);font:1.05em var(--sans);background:#cfb4760c;letter-spacing:0}
+.wyLang svg{position:absolute;left:.72em;width:1.16em;fill:none;stroke:currentColor;stroke-width:1.6;pointer-events:none}
+.wyLang::after{content:"";position:absolute;right:.88em;width:.37em;height:.37em;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-.12em) rotate(45deg);pointer-events:none}
+.wyLang select{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:.6em 1.95em .6em 2.37em;appearance:none;cursor:pointer;touch-action:manipulation}
+.wyLang:focus-within,.wyLang:hover{border-color:#efd2a4;color:#fff4d6}
+.wyLang option{background:#12232b;color:#fff2dd}
+#localeBoot{position:absolute;z-index:2;left:max(3.5vw,calc(var(--inL) + 12px));top:max(calc(1.1vh + 5px),calc(var(--inT) + 8px));background:linear-gradient(160deg,#1a302fe0,#08141cbf);border-radius:25px;font-size:14px;box-shadow:0 2px 6px #0410174f}
+#localeBoot select{height:36px;min-width:8em}
+body:not(.loading) #localeBoot{display:none}
+#localeMenu{order:5}
+#renderOptions{align-items:stretch}
+#paper #localeMenu select{font-size:.93em}
+:lang(en){font-kerning:normal}
+html[lang=en]{--script:Georgia,'Times New Roman',serif;--sans:'Segoe UI',Arial,sans-serif}
+html[lang=en] #wait h1{font-size:clamp(28px,min(7.25vw,11vh),138px);letter-spacing:.012em;margin:1.4vh 0 2vh}
+html[lang=en] #wait h1 span{right:auto;left:101.5%}
+html[lang=en] #wait header,html[lang=en] #wait main p{font-family:var(--sans);font-size:clamp(10px,1vw,17px);letter-spacing:.24em;text-transform:uppercase}
+html[lang=en] #wait main b{letter-spacing:.055em;font-style:italic;font-size:clamp(12px,1.37vw,25px)}
+html[lang=en] #wait footer{letter-spacing:.045em}
+html[lang=en] #wait h1 span,html[lang=en] .sigil,html[lang=en] #shotTitle small{font-family:KaiTi,STKaiti,serif}
+html[lang=en] #shotTitle strong{font-size:clamp(24px,min(5vw,9.5vh),118px);font-weight:400;letter-spacing:.018em;margin:0}
+html[lang=en] #shotAct{letter-spacing:.12em;font-size:clamp(12px,1.33vw,26px);margin:0}
+html[lang=en] #shotTitle small{left:103%;font-size:min(1.09em,1.25vw)}
+html[lang=en] #shotLine,html[lang=en] #shotLine div,html[lang=en] #speak,html[lang=en] #count{letter-spacing:.012em}
+html[lang=en] #shotLine div{font-size:clamp(15px,min(1.63vw,3.9vh),31px);line-height:1.29}
+html[lang=en] #shotLine b,html[lang=en] #speak b{letter-spacing:.08em;font-style:italic}
+html[lang=en] #shotLine{width:min(85%,54em);text-shadow:0 1px 5px #000,0 1px 3px #000,0 1px 1em #051019}
+html[lang=en] #reel header button{letter-spacing:.024em}
+html[lang=en] .fordWide{font:13px/1 var(--sans);letter-spacing:0}
+html[lang=en] #brief small{letter-spacing:.11em;text-transform:uppercase}
+html[lang=en] #brief #subtask{letter-spacing:.014em;text-transform:none;line-height:1.38;font-size:.87em;max-width:30em}
+html[lang=en] #chapter h2{letter-spacing:.025em;font-size:1.76em}
+html[lang=en] .task strong{letter-spacing:.012em}
+html[lang=en] #alert h2{letter-spacing:.04em;font-size:1.52em}
+html[lang=en] #wave{letter-spacing:.08em}
+html[lang=en] #arrive span,html[lang=en] #distance,html[lang=en] #hint,html[lang=en] #interact,html[lang=en] #speak,html[lang=en] #callSteed,html[lang=en] #shortcuts,html[lang=en] .name strong,html[lang=en] .localName{letter-spacing:.018em}
+html[lang=en] #speak span{line-height:1.21;text-wrap:balance}
+html[lang=en] #hint{white-space:normal;width:max-content;max-width:min(45vw,52em);line-height:1.32;text-wrap:balance}
+html[lang=en] #gauges{gap:.93em;font-size:.95em;letter-spacing:.02em}
+html[lang=en] #abilities span{font:.81em/1.16 var(--sans);letter-spacing:0;white-space:normal;max-width:5.65em;text-align:center;text-wrap:balance}
+html[lang=en] #abilities em{font-size:.675em}
+html[lang=en] #abilities button{width:3.85em}
+html[lang=en] #abilities button[data-code="KeyJ"] span,html[lang=en] #abilities button[data-code="KeyK"] span{max-width:5.15em}
+html[lang=en] #paper{letter-spacing:0}
+html[lang=en] #paper small{letter-spacing:.094em}
+html[lang=en] #paper h2{letter-spacing:.05em}
+html[lang=en] #paper h3{letter-spacing:.018em;font-size:1.7em}
+html[lang=en] #paper p,html[lang=en] #account{letter-spacing:.005em;line-height:1.49;max-width:45em}
+html[lang=en] #account{font-size:.92em}
+html[lang=en] .menuStack button{font-size:1.27em;letter-spacing:.018em;padding:.62em}
+html[lang=en] .guideKeys{gap:1.23em 1.4em;margin:1.72em 0 1.57em;font-size:.93em;letter-spacing:0}
+html[lang=en] #renderOptions #adaptiveBtn,html[lang=en] #renderOptions #climateBtn{letter-spacing:0;padding:.45em .7em;font:1em var(--sans)}
+html[lang=en] #paper #pins button{font-size:.95em;letter-spacing:0}
+html[lang=en] #paper #routes button{font-size:1.08em;gap:.45em}
+html[lang=en] #paper #routes button span{white-space:nowrap}
+html[lang=en] .menuRow button{letter-spacing:.02em;padding:.49em .93em}
+html[lang=en] #localTalk article,html[lang=en] #localTalk h2,html[lang=en] #localTalk button,html[lang=en] #curioPlace{letter-spacing:.015em}
+html[lang=en] #localTalk p{font-size:1.32em;line-height:1.41;min-height:4.3em;text-wrap:pretty}
+html[lang=en] #localTalk small{line-height:1.4}
+html[lang=en] #localTalk article{width:36.5%;left:57%}
+html[lang=en] #photo .topPhoto,html[lang=en] #photo .photoActions,html[lang=en] #bestiary,html[lang=en] #speciesName,html[lang=en] #speciesAction,html[lang=en] #photo .photoChoices{letter-spacing:0}
+html[lang=en] #photo .photoChoices{font-size:.995em;gap:.27em}
+html[lang=en] #photo .photoChoices button{min-width:3em;padding:.55em .6em}
+html[lang=en] #photo .topPhoto b{max-width:25%;font-size:.89em;font-weight:400}
+html[lang=en] #photo .topPhoto{gap:.42em}
+html[lang=en] #photo #skyPhoto{margin-right:.2em}
+html[lang=en] #fieldLedger,html[lang=en] #speciesNote{font-family:var(--sans);line-height:1.43;letter-spacing:0}
+html[lang=en] #shotTitle{left:8.1%}
+@media (max-width:1060px),(max-height:626px){
+  html[lang=en] #paper h3{font-size:1.49em}
+  html[lang=en] .guideKeys{gap:.84em .98em;font-size:.94em;margin:1.4em 0}
+  html[lang=en] .menuStack button{font-size:1.2em;padding:.46em}
+  html[lang=en] #shortcuts{font-size:.82em}
+  html[lang=en] #photo .photoChoices{left:47%;font-size:.95em}
+  html[lang=en] #localTalk article{width:39%;left:56%}
+}
+@media (pointer:coarse),(max-width:670px){
+  #localeMenu select{min-height:34px}
+  html[lang=en] #abilities{column-gap:.63em}
+  html[lang=en] #paper #touchHelp{line-height:1.41;margin-bottom:.81em}
+  html[lang=en] #reel header button{font-size:clamp(11px,1.43vw,17px)}
+  html[lang=en] #localTalk p{font-size:1.21em}
+  html[lang=en] #speak{max-width:39vw;font-size:1.2em}
+  html[lang=en] #shotTitle small{font-size:clamp(9px,1.3vw,17px)}
+  html[lang=en] #shotTitle{left:6%}
+}
+@media (max-width:880px){
+  html[lang=en] #photo .photoChoices{top:13%;left:50%;font-size:1em}
+  html[lang=en] #renderOptions #climateBtn,html[lang=en] #renderOptions #adaptiveBtn{font-size:.94em;min-height:30px}
+}
+@media (max-height:470px) and (min-aspect-ratio:4/5){
+  html[lang=en] #localTalk article{font-size:clamp(10px,2.68vh,13px);max-height:87vh;overflow-y:auto;top:54%;width:41%;left:55%;touch-action:pan-y}
+  html[lang=en] #localTalk p{min-height:0;font-size:1.17em;line-height:1.29}
+  html[lang=en] #localTalk h2{font-size:1.8em}
+  html[lang=en] #localTalk nav{margin-top:.43em}
+  html[lang=en] #localTalk button{font-size:1.22em;padding:.49em}
+  html[lang=en] #localTalk #localQuit{top:0}
+  html[lang=en] #localTalk .thread{margin:.52em 0 .66em}
+  html[lang=en] #photo .photoChoices{top:16%}
+  html[lang=en] #subtask{font-size:.84em}
+  html[lang=en] #renderOptions{gap:.37em}
+  html[lang=en] #shotLine div{font-size:14px}
+  html[lang=en] #shotLine{bottom:9%}
+  html[lang=en] #speak{bottom:4.7%;font-size:1.08em}
+}
+@media (max-aspect-ratio:4/5){
+  html[lang=en] #shotTitle{left:50%;transform:translateX(-50%);top:57%}
+  html[lang=en] #shotTitle strong{font-size:8.7vw}
+  html[lang=en] #shotAct{font-size:3.3vw;letter-spacing:.074em}
+  html[lang=en] #shotLine div{font-size:clamp(14px,4.29vw,22px)}
+  html[lang=en] #reel header{gap:.33em}
+  html[lang=en] #reel header button{letter-spacing:0;padding:.29em .38em}
+  html[lang=en] #wait h1{font-size:9.35vw}
+  html[lang=en] #wait h1 span{top:.32em;font-size:.23em}
+  html[lang=en] #wait main b{max-width:83vw;display:block;margin:auto;text-wrap:balance;line-height:1.55}
+  html[lang=en] #brief small{font-size:.69em;letter-spacing:.06em}
+  html[lang=en] #chapter h2{font-size:1.41em}
+  html[lang=en] #chapter{gap:.6em}
+  html[lang=en] .task{max-width:51vw;margin-top:1.02em}
+  html[lang=en] .task strong{font-size:1.1em}
+  html[lang=en] #speak{width:82%;max-width:82%;font-size:1.34em;bottom:32%}
+  html[lang=en] #hint{max-width:87vw}
+  html[lang=en] #localTalk article{width:86%;left:7%;top:auto;bottom:4.2%}
+  html[lang=en] #paper .menuStack button{padding:.54em .4em;font-size:1.066em}
+  html[lang=en] #paper #routes button{font-size:1em;flex-wrap:wrap;align-content:center}
+  html[lang=en] #paper #renderOptions{justify-content:flex-start}
+  html[lang=en] #paper #pins button{font-size:.82em}
+  html[lang=en] #paper #relicShelf button{font-size:.88em}
+  html[lang=en] #paper #pins button{min-height:22px}
+  html[lang=en] #photo .photoChoices{font-size:1em;justify-content:center;max-width:96vw;top:12%;flex-wrap:wrap;width:max-content}
+  html[lang=en] #photo .photoChoices button{font-size:1.08em;padding:.63em .47em}
+  html[lang=en] #photo .topPhoto b{display:none}
+  html[lang=en] #photo #skyPhoto{margin-left:0}
+  html[lang=en] #photo .topPhoto{font-size:1.16em}
+  html[lang=en] #photo .photoActions{font-size:1.19em}
+}
+@media (max-width:700px){
+  html[lang=en] .fordWide{font-size:12px;letter-spacing:0;padding-inline:8px}
+  html[lang=en] #quickWide{min-width:45px;width:46px}
+  html[lang=en] #quickWide span{display:none}
+  html[lang=en] #alert h2{font-size:1.35em}
+}
+@media (max-width:374px){
+  html[lang=en] #wideReel{min-width:45px;width:46px}
+  html[lang=en] #wideReel span{display:none}
+  html[lang=en] #reel header button{font-size:12px}
+}
+@media (max-width:600px),(max-height:430px){
+  #localeBoot select{font-size:13px;min-width:8.7em}
+  #localeBoot{font-size:13px}
+}

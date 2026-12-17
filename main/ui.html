@@ -1,0 +1,102 @@
+<div id="live">
+ <section id="brief"><div id="chapter"><span class="sigil" aria-hidden="true" data-seal>雾<br>隐</span><div><small>雾　隐　山　·　行　镖</small><h2 id="place">听潮客栈</h2></div></div>
+  <div class="task"><i></i><div><strong id="objective"></strong><small id="subtask"></small></div></div>
+ </section>
+ <section id="heading"><div id="scale"></div><i id="focusPoint"></i><strong id="distance"></strong></section>
+ <section id="alert" hidden><small id="wave"></small><h2 id="enemy"></h2><div id="enemyBar"><i></i></div></section>
+ <div id="mapCorner"><div class="fordTwin"><button type="button" class="fordWide" id="quickWide" data-ford-screen="quick" aria-label="进入全屏" title="进入全屏"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="frameOut" d="M9 4H4v5M15 4h5v5M4 15v5h5M15 20h5v-5"/><path class="frameIn" d="M4 9h5V4M20 9h-5V4M9 20v-5H4M20 15h-5v5"/></svg><span data-wide-label>全屏</span></button><button type="button" id="miniPause" aria-label="暂停" title="暂停"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6V18M16 6V18"/></svg></button></div><button id="openMap" type="button" title="山行图 M"><canvas id="radar" width="301" height="301"></canvas><span>北</span></button><small><span id="skyHour">卯 时</span>　·　<kbd>M</kbd></small></div>
+ <div id="names"></div><div id="hits"></div>
+ <div id="arrive" hidden><i></i><span id="arriveText"></span><i></i></div>
+ <div id="hint"></div><div id="count"></div>
+ <button id="interact"><kbd>F</kbd><span id="useLabel"></span><b>◆</b></button>
+ <div id="speak"><b></b><span></span></div>
+ <div id="status">
+   <div id="insignia">
+    <svg viewBox="0 0 64 64"><path d="M32 3 60 32 32 61 4 32Z" fill="#09151be6" stroke="#cda973"/><path d="M7 37 32 62 57 37M8 27 32 4 56 27" stroke="#fde5ae" fill="none"/><path fill="#e5c591" d="M12 20Q26 25 34 33L36 25Q43 14 56 10L43 32L46 35Q39 37 35 36L19 50L27 37L16 38L25 34ZM16 18Q30 19 33 28L28 26Z"/></svg>
+   </div>
+   <div class="vitals"><div class="name"><strong>沈 砚</strong><span id="health"></span></div>
+    <div class="vitalbar"><i></i><b></b></div>
+    <div id="gauges"><div>墨势 <i></i><i></i><i></i></div><div>护印 <b></b><b></b><b></b></div></div>
+   </div>
+ </div>
+ <div id="pad"><i></i></div>
+ <div id="abilities">
+ <button data-code="KeyJ" aria-label="连斩"><div class="rune"><svg viewBox="0 0 48 48"><path d="M6 37Q34 35 41 7Q22 27 6 37ZM11 31Q17 21 34 12M18 38Q37 34 41 21"/></svg><i></i><strong></strong></div><em>J</em><span>连斩</span></button>
+ <button data-code="KeyK" aria-label="挑墨"><div class="rune"><svg viewBox="0 0 48 48"><path d="M10 35Q31 31 29 7L35 14M29 7L21 17M15 40Q41 32 34 19M9 29L13 27"/></svg><i></i><strong></strong></div><em>K</em><span>挑墨</span></button>
+ <button data-code="KeyE" aria-label="回护"><div class="rune"><svg viewBox="0 0 48 48"><path d="M25 5L39 12V23Q38 34 25 43Q10 33 10 23V12ZM16 25L24 14L32 25L24 34ZM24 17V31"/></svg><i></i><strong></strong></div><em>E</em><span>回护</span></button>
+ <button data-code="KeyQ" aria-label="合印"><div class="rune"><svg viewBox="0 0 48 48"><path d="M22 31A12 12 0 1 1 28 16M26 17A12 12 0 1 1 20 32M24 14L28 24L24 34L20 24Z"/></svg><i></i><strong></strong></div><em>Q</em><span>合印</span></button>
+ <button data-code="ShiftLeft" aria-label="闪身"><div class="rune"><svg viewBox="0 0 48 48"><path d="M6 30Q19 26 29 10L35 10Q29 26 6 30M11 36Q30 32 40 17M11 23L18 18M27 39L35 33"/></svg><i></i><strong></strong></div><em>Shift</em><span>闪身</span></button>
+ <button data-code="Space" aria-label="跳跃"><div class="rune"><svg viewBox="0 0 48 48"><path d="M9 24L24 8L39 24M24 9V39M14 35L24 25L34 35"/></svg><i></i><strong></strong></div><em>空格</em><span>跳跃</span></button>
+ </div>
+ <div id="shortcuts"><span><kbd>Shift</kbd> 长按疾行</span><span><kbd>Tab</kbd> 锁定</span><span id="horseHint"><kbd>X</kbd> <b id="horseHintWord">唤马</b></span><span><kbd>C</kbd> 留影</span><button id="openPause"><kbd>Esc</kbd> 暂停</button></div>
+ <button id="callSteed" type="button" aria-label="唤马"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 39Q17 33 15 26L8 28L5 24L11 14L17 10L17 5L23 9Q36 8 41 23Q33 17 31 20Q42 31 40 41L31 37Q25 41 10 39ZM17 10Q23 14 31 13M11 23L14 26M26 18Q29 27 20 31M14 17L17 16"/></svg><span>唤马</span></button>
+</div>
+<section id="localTalk" hidden tabindex="-1" role="dialog" aria-labelledby="localWho" aria-modal="true">
+ <button id="localQuit" type="button"><kbd>F</kbd>　告辞</button>
+ <article><small id="localRole"></small><h2 id="localWho"></h2><div class="thread"></div>
+ <p id="localLine" aria-live="polite"></p><small id="localResult" aria-live="polite"></small>
+ <nav><button id="localChoice0" type="button"><kbd>1</kbd><span></span></button><button id="localChoice1" type="button"><kbd>2</kbd><span></span></button><button id="localChoice2" type="button"><kbd>3</kbd><span></span></button></nav>
+ </article>
+</section>
+<div id="reel" hidden>
+  <button type="button" class="fordWide" id="wideReel" data-ford-screen="quick" aria-label="进入全屏" title="进入全屏"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="frameOut" d="M9 4H4v5M15 4h5v5M4 15v5h5M15 20h5v-5"/><path class="frameIn" d="M4 9h5V4M20 9h-5V4M9 20v-5H4M20 15h-5v5"/></svg><span data-wide-label>全屏</span></button>
+  <header><button id="shotSound" type="button">开启声音　H</button><button id="skipReel" type="button">跳过　空格 <span aria-hidden="true">»</span></button></header>
+  <div id="shotTitle"><strong id="shotName"></strong><i></i><div id="shotAct"></div><small aria-hidden="true" data-seal>山行</small></div>
+  <div id="shotLine" hidden><b id="shotWho"></b><div id="shotWords"></div></div>
+  <div id="shotTime"></div>
+</div>
+<div id="overlay" hidden><div id="paper">
+ <header><div><small id="folio">雾隐山　/　山海志</small><h2 id="panelTitle"></h2></div><button id="close"><kbd>Esc</kbd>　返回</button></header>
+ <div id="atlas" hidden>
+    <div id="worldMap"><canvas width="1120" height="1120"></canvas><div id="pins"></div><span>北</span></div>
+    <div class="journal"><small>山 行 图　　·　　选择地点</small><h3 id="selected"></h3><p id="description"></p>
+     <div id="routes"></div>
+     <div class="menuRow"><button id="tracking"></button><button id="travel">前往驿点</button></div>
+     <small id="relicTitle"></small><div id="relicShelf"></div>
+    </div>
+ </div>
+ <section id="curio" hidden>
+  <div class="inspectPiece">
+   <div class="jadeDisc"><canvas id="curioArt" width="768" height="768" tabindex="0"></canvas></div>
+   <div id="inspectionTools"><button id="curioMinus" aria-label="缩小">－</button><button type="button" id="curioReset">回正</button><button id="curioPlus" aria-label="放大">＋</button></div>
+  </div>
+  <div class="inscription"><small id="curioNo"></small><h3 id="curioName"></h3>
+   <div id="curioPlace"></div><p id="curioStory"></p><div id="curioRail"></div>
+   <div class="turnPage"><button id="curioPrev">‹　上一件</button><button id="curioNext">下一件　›</button></div>
+   <small id="curioKeys">拖动旋转　·　滚轮或双指缩放</small>
+  </div>
+ </section>
+ <div id="system" hidden><div class="menuStack">
+    <button id="continue">继续行镖</button><button id="mapBtn">展开山行图</button>
+    <button id="photoBtn">实景留影</button><button id="qualityBtn">调整画质</button><button id="soundBtn">声音</button>
+    <button id="watchStory" type="button">重温开场</button><button id="wideBtn" type="button" data-ford-screen="menu">全屏</button><button id="retreat">回到上一处驿点</button><button id="again">再行一趟</button>
+ </div><section class="guide"><h3 id="headingGuide">寻印 · 过关 · 交镖</h3><p id="guideCopy"></p>
+    <div class="guideKeys">
+     <div><kbd>W A S D</kbd> 移动　 <kbd>T</kbd> 自动走</div>
+     <div><kbd>鼠标拖动</kbd> 视角　<kbd>滚轮</kbd> 远近</div>
+     <div><kbd>J</kbd> 按住连斩　 <kbd>空格 J</kbd> 坠星</div>
+     <div><kbd>K</kbd> 挑墨打断　 <kbd>Q</kbd> 合印</div>
+     <div><kbd>E</kbd> 回护月泠　 <kbd>Tab</kbd> 锁定</div>
+     <div><kbd>Shift</kbd> 点按闪避 · 按住疾行</div>
+     <div><kbd>F</kbd> 交谈 / 拾取 / 乘船　 <kbd>M</kbd> 地图</div>
+     <div><kbd>R</kbd> 镜头回正　 <kbd>G</kbd> 隐藏界面</div>
+     <div><kbd>X</kbd> 唤马 / 下马　 <kbd>T</kbd> 循径</div>
+     <div><kbd>F3</kbd> 性能　 <kbd>H</kbd> 声音</div>
+     <div><kbd>C</kbd> 留影后按 <kbd>5</kbd> 观物</div>
+     <div><kbd>V</kbd> 天时　 <kbd>空格</kbd> 骑乘时勒马</div>
+    </div><p id="touchHelp">点小地图旁的全屏键可切换全屏。左下推动摇杆，按住闪身疾行。在开阔山道点唤马，骑乘后点循径可沿路前往标记处。走上码头可乘船，点渡口名自动巡航。拖动右侧空白区转动镜头，轻点右上角山行图可传送。长按连斩会自动衔接三段攻击，受到围攻时按回护保护月泠。</p>
+    <div id="renderOptions"><label class="wyLang" id="localeMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><ellipse cx="12" cy="12" rx="4.2" ry="9.3"/><path d="M3 9h18M3 15h18"/></svg><select data-lang aria-label="语言 / Language"><option value="auto">自动 · 中文</option><option value="zh" lang="zh-Hans">简体中文</option><option value="en" lang="en">English</option></select></label><button id="climateBtn" type="button" title="切换天气和时辰　V">天时</button><button id="adaptiveBtn" title="动态调节会在持续掉帧时降低三维画面分辨率，保留界面和照片精度。">渲染分辨率</button></div>
+    <div id="account"></div>
+ </section></div>
+</div></div>
+<div id="photo" hidden><div class="brackets"></div>
+ <div class="topPhoto"><b>雾隐山　 /　 留影</b><button id="skyPhoto" type="button">切换天时</button><button id="exitPhoto">返回　Esc</button></div>
+ <div class="photoChoices" role="group" aria-label="镜头选择"><button id="pose0" title="山行　0" aria-pressed="true">山行</button><button id="pose1" title="沈砚　1" aria-pressed="false">沈砚</button><button id="pose2" title="月泠　2" aria-pressed="false">月泠</button><button id="pose3" title="双人同框　4" aria-pressed="false">同行</button><button id="pose4" title="观察身边的生灵　5" aria-pressed="false">观物</button><button id="pose5" title="观察身边的足迹　6" aria-pressed="false" hidden>寻迹</button><i></i><button id="moodBtn" title="切换神态　3" hidden>自然</button></div>
+ <aside id="bestiary" hidden>
+   <div id="fieldRibbon"><small id="fieldNo"></small><span>山林物候</span></div>
+   <div id="fieldName"><b id="speciesName"></b><em id="speciesAction"></em></div>
+   <p id="speciesNote"></p>
+   <div id="fieldLedger"></div>
+ </aside>
+ <div class="photoActions"><span>拖动环绕 · 滚轮远近 · G 隐藏</span><button id="minus">−</button><button id="plus">＋</button><button id="shutter">保存照片　↵</button><span id="phototip"></span></div></div>
+<div id="meter" hidden></div>

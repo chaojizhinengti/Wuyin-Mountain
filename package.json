@@ -1,0 +1,17 @@
+{
+  "name": "wuyin-mountain",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT AND CC-BY-4.0",
+  "description": "雾隐山 | Wuyin Mountain — A bilingual, single-player action RPG for the browser.",
+  "author": "chaojizhinengti",
+  "homepage": "https://chaojizhinengti.github.io/Wuyin-Mountain/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chaojizhinengti/Wuyin-Mountain.git"
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "build:web": "node build.cjs --web"
+  }
+}
